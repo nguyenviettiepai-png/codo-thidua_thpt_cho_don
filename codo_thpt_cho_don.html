@@ -1479,9 +1479,9 @@
       return init;
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    function saveState(data = state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
 
     function showToast(msg) {
       const el = document.getElementById("toast");
