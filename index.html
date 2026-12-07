@@ -19,10 +19,7 @@
       --rose-600: #e11d48;
       --rose-500: #f43f5e;
       --rose-bg: #fff1f2;
-      --warn-bg: #fffbeb;
-      --warn-text: #b45309;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
       --ink: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
@@ -52,23 +49,22 @@
     button, input, select, textarea { font-family: inherit; }
 
     .school-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fbbf24 0%, #ea580c 55%, #991b1b 100%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      border: 2px solid #ffffff;
       flex-shrink: 0;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+      transition: transform 0.3s ease;
     }
 
-    .school-logo:hover {
-      transform: rotate(-6deg) scale(1.08);
-      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.55);
-    }
+    .school-logo:hover { transform: scale(1.06); }
+    .school-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .btn {
       position: relative;
@@ -77,47 +73,32 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 48px;
-      padding: 11px 20px;
+      min-height: 46px;
+      padding: 10px 18px;
       border-radius: 12px;
       border: 1px solid transparent;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
     }
 
-    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
-    .btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
-      transform: translateX(-120%);
-      transition: transform 0.55s ease;
-      pointer-events: none;
-    }
-    .btn:hover::after { transform: translateX(120%); }
-    .btn:hover { transform: translateY(-3px) scale(1.02); }
-    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
 
-    .btn-primary { background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3); }
-    .btn-primary:hover { box-shadow: var(--glow-blue); }
-    .btn-amber { background: linear-gradient(135deg, #f97316, #eab308); color: #fff; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.32); }
-    .btn-amber:hover { box-shadow: var(--glow-gold); }
-    .btn-success { background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500)); color: #fff; box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28); }
-    .btn-success:hover { box-shadow: var(--glow-green); }
-    .btn-danger { background: linear-gradient(135deg, var(--rose-600), var(--rose-500)); color: #fff; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.28); }
-    .btn-danger:hover { box-shadow: var(--glow-red); }
-    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); border-color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+    .btn-primary { background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25); }
+    .btn-amber { background: linear-gradient(135deg, #f97316, #eab308); color: #fff; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
+    .btn-success { background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500)); color: #fff; box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25); }
+    .btn-danger { background: linear-gradient(135deg, var(--rose-600), var(--rose-500)); color: #fff; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.25); }
     .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
-    .btn-outline:hover { border-color: var(--navy-600); color: var(--navy-800); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.16); }
-    .btn-sm { min-height: 40px; padding: 7px 14px; font-size: 13.5px; }
+    .btn-outline:hover:not(:disabled) { border-color: var(--navy-600); color: var(--navy-800); }
+    .btn-sm { min-height: 38px; padding: 7px 14px; font-size: 13.5px; }
     .btn-xs { min-height: 32px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
 
-    /* Login Screen */
     .login-screen {
       flex: 1;
       display: flex;
@@ -133,18 +114,11 @@
     .login-box {
       width: 100%;
       max-width: 450px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
       padding: 28px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
-      border: 2px solid rgba(255, 255, 255, 0.8);
-      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      border: 2px solid rgba(255, 255, 255, 0.85);
     }
 
     .login-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
@@ -156,21 +130,18 @@
 
     .form-control {
       width: 100%;
-      min-height: 48px;
+      min-height: 46px;
       padding: 10px 14px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14.5px;
       background: #fff;
       color: var(--ink);
-      transition: all 0.2s ease;
     }
 
     .form-control:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
-    .form-control:hover:not(:disabled) { border-color: var(--navy-600); }
-    .form-control:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
+    .form-control:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
 
-    /* Main Shell */
     .app-wrap { display: none; flex: 1; flex-direction: column; }
 
     .main-header {
@@ -240,13 +211,10 @@
 
     .container { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 20px; }
 
-    /* Mode Switcher Bar */
     .mode-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 
     .mode-tab {
-      position: relative;
-      overflow: hidden;
-      min-height: 50px;
+      min-height: 48px;
       padding: 10px 18px;
       border-radius: 14px;
       border: 2px solid #cbd5e1;
@@ -259,19 +227,17 @@
       align-items: center;
       gap: 8px;
       box-shadow: var(--shadow-sm);
-      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.22s ease;
     }
 
-    .mode-tab:hover { transform: translateY(-3px) scale(1.03); border-color: var(--navy-600); box-shadow: var(--glow-blue); }
+    .mode-tab:hover { border-color: var(--navy-600); transform: translateY(-2px); }
     .mode-tab.active {
       background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
       border-color: #fed7aa;
       box-shadow: var(--glow-gold);
-      transform: translateY(-2px);
     }
 
-    /* Sub-tabs trong Cài đặt Admin */
     .sub-tab-bar {
       display: flex;
       flex-wrap: wrap;
@@ -292,13 +258,11 @@
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .sub-tab:hover { background: rgba(255, 255, 255, 0.65); }
     .sub-tab.active { background: var(--navy-800); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2); }
 
-    /* Lock Banner */
     .lock-banner {
       display: flex;
       flex-wrap: wrap;
@@ -313,7 +277,6 @@
     }
     .lock-banner.unlocked { background: #ecfdf5; border-color: #10b981; }
 
-    /* Board Frame */
     .board-frame {
       background: linear-gradient(180deg, #4f86c6 0%, #3a71b3 50%, #2d5e9b 100%);
       border: 4px solid #1e3a8a;
@@ -326,7 +289,6 @@
     .board-frame.status-board {
       background: linear-gradient(180deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
       border-color: #042f2e;
-      box-shadow: 0 20px 44px rgba(15, 118, 110, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.3);
     }
 
     .board-banner {
@@ -340,7 +302,7 @@
       margin-bottom: 18px;
     }
 
-    .board-banner h1 { font-size: clamp(20px, 3vw, 30px); font-weight: 900; letter-spacing: 0.4px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+    .board-banner h1 { font-size: clamp(20px, 3vw, 28px); font-weight: 900; letter-spacing: 0.4px; }
     .board-banner p { font-size: 13.5px; color: #ffedd5; margin-top: 4px; font-weight: 600; }
 
     .flag-duty-strip {
@@ -354,15 +316,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
     }
 
-    .flag-duty-text { font-size: 16px; font-weight: 800; color: var(--navy-950); }
+    .flag-duty-text { font-size: 15.5px; font-weight: 800; color: var(--navy-950); }
 
-    /* 2-Column Asymmetric + Center "Chấm :" Layout */
     .two-col-arena {
       display: grid;
-      grid-template-columns: minmax(175px, 1fr) minmax(260px, 1.55fr) minmax(175px, 1fr);
+      grid-template-columns: minmax(175px, 1fr) minmax(260px, 1.5fr) minmax(175px, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -379,14 +339,11 @@
       font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .pair-btn {
-      position: relative;
-      overflow: hidden;
       width: 100%;
-      min-height: 54px;
+      min-height: 52px;
       padding: 9px 12px;
       border-radius: 12px;
       border: 2px solid #1d3557;
@@ -397,38 +354,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 4px 10px rgba(9, 19, 43, 0.22);
-      transition: all 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s ease;
     }
 
-    .pair-btn:hover {
-      transform: translateY(-3px) scale(1.04);
-      border-color: #fde047;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45), 0 14px 26px rgba(15, 23, 42, 0.38);
-      z-index: 3;
-    }
-
-    .pair-btn.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      border-color: #fff;
-      box-shadow: var(--glow-gold);
-      transform: scale(1.03);
-    }
-
+    .pair-btn:hover { transform: translateY(-2px); border-color: #fde047; }
+    .pair-btn.active { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); border-color: #fff; }
     .pair-btn.done-today { background: linear-gradient(135deg, #059669 0%, #047857 100%); border-color: #a7f3d0; }
-    .pair-btn.pending-today { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); border-color: #fecdd3; animation: pulseWarn 2.6s infinite; }
+    .pair-btn.pending-today { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); border-color: #fecdd3; }
 
-    @keyframes pulseWarn {
-      0%, 100% { box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25); }
-      50% { box-shadow: 0 4px 18px rgba(251, 191, 36, 0.55); }
-    }
-
-    .pair-class-name { font-size: 16.5px; font-weight: 900; letter-spacing: 0.3px; }
+    .pair-class-name { font-size: 16px; font-weight: 900; }
     .pair-sub { font-size: 11.5px; font-weight: 700; opacity: 0.95; text-align: right; }
 
     .center-cham-box {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border: 3px solid #1e3a8a;
       border-radius: 18px;
       padding: 18px;
@@ -438,7 +376,7 @@
     }
 
     .cham-header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 14px; }
-    .cham-title { font-size: 24px; font-weight: 900; color: var(--navy-950); text-decoration: underline; text-underline-offset: 5px; }
+    .cham-title { font-size: 23px; font-weight: 900; color: var(--navy-950); }
     .cham-pair-pill {
       display: inline-block;
       margin-top: 8px;
@@ -451,7 +389,6 @@
       font-weight: 800;
     }
 
-    /* Cards & Tables */
     .panel-card {
       background: var(--surface);
       border-radius: 18px;
@@ -459,10 +396,7 @@
       box-shadow: var(--shadow-sm);
       border: 1.5px solid #e2e8f0;
       margin-bottom: 18px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-
-    .panel-card:hover { border-color: #93c5fd; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
 
     .panel-title {
       font-size: 18px;
@@ -477,10 +411,8 @@
     }
 
     .crit-btn {
-      position: relative;
-      overflow: hidden;
-      min-height: 62px;
-      padding: 12px 14px;
+      min-height: 58px;
+      padding: 11px 14px;
       border-radius: 14px;
       border: 2px solid transparent;
       cursor: pointer;
@@ -490,22 +422,21 @@
       gap: 10px;
       text-align: left;
       width: 100%;
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s ease;
     }
 
-    .crit-btn:hover { transform: translateY(-3px) scale(1.02); }
+    .crit-btn:hover { transform: translateY(-2px); }
     .crit-minus { background: var(--rose-bg); border-color: #fecdd3; color: var(--rose-600); }
-    .crit-minus.selected-crit { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: #fff; box-shadow: var(--glow-red); }
+    .crit-minus.selected-crit { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: #fff; }
     .crit-minus.selected-crit .crit-label-txt { color: #fff; }
 
     .crit-plus { background: var(--emerald-bg); border-color: #a7f3d0; color: var(--emerald-600); }
-    .crit-plus.selected-crit { background: linear-gradient(135deg, #059669, #047857); color: #fff; border-color: #fff; box-shadow: var(--glow-green); }
+    .crit-plus.selected-crit { background: linear-gradient(135deg, #059669, #047857); color: #fff; border-color: #fff; }
     .crit-plus.selected-crit .crit-label-txt { color: #fff; }
 
-    .crit-label-txt { font-size: 14.5px; font-weight: 800; color: var(--ink); }
-    .crit-pts-txt { font-size: 16px; font-weight: 900; white-space: nowrap; }
+    .crit-label-txt { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .crit-pts-txt { font-size: 15.5px; font-weight: 900; white-space: nowrap; }
 
-    /* ==================== RANKING LIST (DANH SÁCH TOP 1 -> 23) ==================== */
     .rank-list { display: flex; flex-direction: column; gap: 10px; }
 
     .rank-row {
@@ -518,10 +449,9 @@
       border: 2px solid #e2e8f0;
       border-radius: 14px;
       cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .rank-row:hover { transform: translateX(4px); border-color: var(--navy-600); box-shadow: var(--glow-blue); }
+    .rank-row:hover { border-color: var(--navy-600); }
     .rank-row.rank-top-1 { background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 45%, #ffffff 100%); border-color: #f59e0b; }
     .rank-row.rank-top-2 { background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 45%, #ffffff 100%); border-color: #94a3b8; }
     .rank-row.rank-top-3 { background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 45%, #ffffff 100%); border-color: #fb923c; }
@@ -539,22 +469,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 900;
       flex-shrink: 0;
     }
 
-    .rank-top-1 .rank-medal { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: #fde68a; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35); }
+    .rank-top-1 .rank-medal { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: #fde68a; }
     .rank-top-2 .rank-medal { background: linear-gradient(135deg, #64748b, #475569); color: #fff; border-color: #cbd5e1; }
     .rank-top-3 .rank-medal { background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff; border-color: #fed7aa; }
     .rank-labor-penalized .rank-medal { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: #fecdd3; }
 
     .rank-class-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .rank-class-title { font-size: 17px; font-weight: 900; color: var(--navy-950); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .rank-class-title { font-size: 16.5px; font-weight: 900; color: var(--navy-950); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .rank-class-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
 
     .rank-row-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-    .rank-score-val { font-size: 22px; font-weight: 900; text-align: right; }
+    .rank-score-val { font-size: 21px; font-weight: 900; text-align: right; }
     .rank-tap-hint {
       font-size: 12px;
       font-weight: 800;
@@ -563,7 +493,6 @@
       padding: 6px 10px;
       border-radius: 10px;
       border: 1px solid #bfdbfe;
-      white-space: nowrap;
     }
 
     .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
@@ -576,7 +505,6 @@
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
     th { background: #f1f5f9; color: var(--navy-950); font-weight: 800; }
-    tr:hover td { background: #f8fafc; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
     .grid-3-compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
@@ -596,7 +524,7 @@
       position: fixed;
       inset: 0;
       background: rgba(9, 19, 43, 0.68);
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -613,7 +541,7 @@
       border: 2px solid var(--amber-500);
       padding: 13px 20px;
       border-radius: 14px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
       z-index: 200;
@@ -634,8 +562,6 @@
     @media (max-width: 600px) {
       .container { padding: 12px; }
       .board-frame, .panel-card { padding: 14px; border-radius: 16px; }
-      .btn { min-height: 50px; font-size: 15.5px; }
-      .pair-btn { min-height: 58px; }
       .rank-row { padding: 12px; flex-wrap: wrap; }
       .rank-tap-hint { display: none; }
     }
@@ -648,10 +574,8 @@
     <div class="login-box">
       <div class="login-top">
         <div class="school-logo" aria-label="Logo THPT Chợ Đồn">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-            <path d="M18 3L31 8.5V18.5C31 26.2 25.4 31.8 18 34C10.6 31.8 5 26.2 5 18.5V8.5L18 3Z" fill="#fffbeb" stroke="#7c2d12" stroke-width="2"/>
-            <path d="M18 9L20.7 14.5L26.8 15.4L22.4 19.7L23.4 25.7L18 22.9L12.6 25.7L13.6 19.7L9.2 15.4L15.3 14.5L18 9Z" fill="#ea580c"/>
-          </svg>
+          <img src="logo.png" alt="Logo THPT Chợ Đồn" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span style="display:none; font-weight:900; color:#b91c1c; font-size:13px;">CĐ</span>
         </div>
         <div>
           <h1>THPT CHỢ ĐỒN</h1>
@@ -662,7 +586,7 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="loginUser">Tên đăng nhập</label>
-          <input id="loginUser" type="text" class="form-control" placeholder="Nhập mã lớp (ví dụ: 10A1)..." required />
+          <input id="loginUser" type="text" class="form-control" placeholder="Nhập mã lớp (ví dụ: 10A1) hoặc admin..." required />
         </div>
         <div class="form-group">
           <label for="loginPass">Mật khẩu</label>
@@ -682,15 +606,13 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="appWrap" class="app-wrap">
+  <div id="appWrap" class="app-wrap hidden">
     <header class="main-header">
       <div class="header-inner">
         <div class="brand-cluster">
           <div class="school-logo" aria-label="Logo THPT Chợ Đồn">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <path d="M18 3L31 8.5V18.5C31 26.2 25.4 31.8 18 34C10.6 31.8 5 26.2 5 18.5V8.5L18 3Z" fill="#fffbeb" stroke="#7c2d12" stroke-width="2"/>
-              <path d="M18 9L20.7 14.5L26.8 15.4L22.4 19.7L23.4 25.7L18 22.9L12.6 25.7L13.6 19.7L9.2 15.4L15.3 14.5L18 9Z" fill="#ea580c"/>
-            </svg>
+            <img src="logo.png" alt="Logo THPT Chợ Đồn" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span style="display:none; font-weight:900; color:#b91c1c; font-size:13px;">CĐ</span>
           </div>
           <div>
             <h2>TRƯỜNG THPT CHỢ ĐỒN • THI ĐUA NỀ NẾP</h2>
@@ -700,21 +622,21 @@
 
         <div class="header-actions">
           <span id="cloudSyncBadge" class="sync-pill local-only" title="Trạng thái đồng bộ dữ liệu">● Chế độ máy cục bộ</span>
-          <button id="btnManualSyncNow" class="btn btn-ghost btn-sm" title="Tải dữ liệu mới nhất từ Google Sheets">🔄 Đồng bộ</button>
+          <button type="button" id="btnManualSyncNow" class="btn btn-ghost btn-sm" title="Tải dữ liệu mới nhất từ Google Sheets">🔄 Đồng bộ</button>
           <div class="week-badge">
             <span id="headerWeekLabelBadge" class="week-pill-highlight">Tuần 14</span>
             <span>Ngày:</span>
             <input id="activeDateInput" type="date" style="border:none; border-radius:8px; padding:4px 8px; font-weight:700; color:#0f172a;" />
             <span id="mondayInfoText"></span>
           </div>
-          <button id="btnOpenPassModal" class="btn btn-ghost btn-sm">Đổi mật khẩu</button>
-          <button id="btnLogout" class="btn btn-danger btn-sm">Đăng xuất</button>
+          <button type="button" id="btnOpenPassModal" class="btn btn-ghost btn-sm">Đổi mật khẩu</button>
+          <button type="button" id="btnLogout" class="btn btn-danger btn-sm">Đăng xuất</button>
         </div>
       </div>
     </header>
 
     <main class="container">
-      <!-- ADMIN 3-VIEW BAR (CHỈ HIỆN KHI ĐĂNG NHẬP ADMIN) -->
+      <!-- ADMIN 3-VIEW BAR -->
       <div id="adminNavBar" class="mode-bar hidden">
         <button type="button" class="mode-tab active" data-view="viewStatus">1. Tình trạng chấm & Vi phạm hôm nay</button>
         <button type="button" class="mode-tab" data-view="viewRank">2. Sắp hạng, Phạt lao động & Báo cáo tuần</button>
@@ -754,7 +676,6 @@
               </div>
               <div id="statusReminderCard" style="font-size:14px; line-height:1.65; color:var(--ink);"></div>
 
-              <!-- Admin chấm nhanh bổ sung ngay tại Tab 1 -->
               <div style="margin-top:14px; padding-top:12px; border-top:2px dashed #cbd5e1;">
                 <div style="font-size:13.5px; font-weight:800; color:var(--navy-900); margin-bottom:8px;">
                   Chấm nhanh bổ sung cho lớp <span id="statusQuickTargetLabel">12A5</span>:
@@ -781,7 +702,6 @@
           </div>
         </div>
 
-        <!-- Bảng vi phạm trong ngày ngay tại Giao diện 1 -->
         <div class="panel-card">
           <div class="panel-title">
             <span id="dailyViolationsTitle">Các Vi Phạm & Ghi Nhận Điểm Trong Ngày</span>
@@ -826,7 +746,6 @@
           <div id="rankingList" class="rank-list"></div>
         </div>
 
-        <!-- KHỐI PHẠT LAO ĐỘNG -->
         <div class="panel-card" style="border-color:#fda4af; background:linear-gradient(180deg, #fff1f2 0%, #ffffff 35%);">
           <div class="panel-title">
             <span id="laborPenaltyHeading" style="color:var(--rose-600);">🧹 Danh Sách Phạt Lao Động Tuần</span>
@@ -923,7 +842,6 @@
           <button type="button" class="sub-tab" data-subview="subSetCloud">☁️ Đồng bộ Google Sheets & Sao lưu</button>
         </div>
 
-        <!-- SUB-VIEW 1: KHAI BÁO TUẦN & CÀI ĐẶT CHUNG -->
         <div id="subSetGeneral">
           <div class="panel-card" style="max-width:740px;">
             <div class="panel-title"><span>Khai Báo Tuần Học, Lịch Cờ Đỏ, Điểm Nền & Ngưỡng</span></div>
@@ -965,7 +883,6 @@
           </div>
         </div>
 
-        <!-- SUB-VIEW 2: CÀI ĐẶT PHÂN CÔNG TUẦN -->
         <div id="subSetAssign" class="hidden">
           <div id="assignLockBanner" class="lock-banner">
             <div>
@@ -973,18 +890,18 @@
                 🔒 Phân công đang KHÓA CỨNG cho tuần hiện tại để tránh bấm nhầm làm loạn lịch chấm.
               </strong>
               <div style="font-size:13px; color:var(--muted); margin-top:3px;">
-                Thuật toán phân ngẫu nhiên tự động <strong>cấm trùng cặp tuần trước</strong> và <strong>cấm chấm chéo 2 chiều (A ↔ B)</strong>.
+                Bấm nút mở khóa và nhập mật khẩu <code>hoianhtiep</code> để đổi cặp phân công hoặc chạy phân ngẫu nhiên (cấm trùng tuần trước & cấm chấm chéo 2 chiều).
               </div>
             </div>
             <button type="button" id="btnToggleAssignLock" class="btn btn-amber btn-sm">
-              🔑 Nhập mật khẩu mở khóa phân công
+              🔑 Nhập mật khẩu (hoianhtiep) mở khóa
             </button>
           </div>
 
           <div class="board-frame">
             <div class="board-banner">
               <h1 id="assignBoardBannerTitle">Cài đặt phân công chấm chéo tuần</h1>
-              <p>Cột trái chấm lớp Cột phải • Khóa cứng theo tuần đã khai báo</p>
+              <p>Cột trái chấm lớp Cột phải • Cấm trùng tuần trước & Cấm chấm chéo 2 chiều</p>
             </div>
 
             <div class="flag-duty-strip">
@@ -1005,7 +922,7 @@
 
               <div class="center-cham-box">
                 <div class="cham-header">
-                  <div class="cham-title">Chấm :</div>
+                  <div class="cham-title">Phân công cặp lớp</div>
                   <div class="cham-pair-pill" id="adminPairSummary">10A1 → chấm lớp 12A5</div>
                 </div>
 
@@ -1013,23 +930,14 @@
                   <label for="adminAssignSelect">Lớp được phân công cho lớp bên trái (<span id="adminLeftCodeLabel">10A1</span>)</label>
                   <select id="adminAssignSelect" class="form-control" disabled></select>
                 </div>
-                <button type="button" id="btnSaveAssign" class="btn btn-primary" style="width:100%; margin-bottom:14px;" disabled>Lưu phân công cặp lớp này</button>
+                <button type="button" id="btnSaveAssign" class="btn btn-primary" style="width:100%;" disabled>
+                  Lưu phân công cặp lớp này
+                </button>
 
-                <div class="form-group">
-                  <label for="adminQuickStudent">Chọn học sinh lớp <span id="adminTargetCodeLabel">12A5</span> (tùy chọn ghi chú)</label>
-                  <select id="adminQuickStudent" class="form-control"></select>
+                <div style="margin-top:14px; padding:12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; font-size:13px; color:var(--muted); line-height:1.55;">
+                  <div><strong>Lớp được chấm hiện tại:</strong> <span id="adminTargetCodeLabel" style="color:var(--navy-950); font-weight:800;">12A5</span></div>
+                  <div>Muốn chấm điểm hoặc sửa/xóa vi phạm, hãy qua tab <strong>1. Tình trạng chấm & Vi phạm hôm nay</strong> hoặc <strong>2. Sắp hạng</strong> để thao tác tập trung, tránh bấm nhầm khi đổi cặp.</div>
                 </div>
-
-                <div class="form-group">
-                  <label for="adminQuickNote">Ghi chú</label>
-                  <input id="adminQuickNote" type="text" class="form-control" placeholder="Ghi chú lỗi hoặc khen..." />
-                </div>
-
-                <div style="font-size:13px; font-weight:800; color:var(--rose-600); margin-bottom:6px;">Trừ điểm (Lỗi)</div>
-                <div id="adminMinusBtns" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
-
-                <div style="font-size:13px; font-weight:800; color:var(--emerald-600); margin-bottom:6px;">Cộng điểm (Khen)</div>
-                <div id="adminPlusBtns" style="display:flex; flex-direction:column; gap:8px;"></div>
               </div>
 
               <div class="col-stack">
@@ -1040,19 +948,18 @@
           </div>
         </div>
 
-        <!-- SUB-VIEW 3: CÀI ĐẶT LỖI (-) & KHEN (+) -->
         <div id="subSetCriteria" class="hidden">
           <div id="criteriaLockBanner" class="lock-banner">
             <div>
               <strong id="criteriaLockStatusText" style="font-size:15px; color:var(--navy-950);">
-                🔒 Danh mục Lỗi (-) & Khen (+) đang KHÓA CỨNG trong tuần để tránh thay đổi thang điểm đột xuất.
+                🔒 Danh mục Lỗi (-) & Khen (+) đang KHÓA CỨNG trong tuần.
               </strong>
               <div style="font-size:13px; color:var(--muted); margin-top:3px;">
-                Muốn thêm hoặc xóa tiêu chí Lỗi/Khen trong tuần, vui lòng bấm nút mở khóa và nhập mật khẩu xác nhận.
+                Nhập mật khẩu <code>hoianhtiep</code> để thêm hoặc xóa tiêu chí Lỗi/Khen.
               </div>
             </div>
             <button type="button" id="btnToggleCriteriaLock" class="btn btn-amber btn-sm">
-              🔑 Nhập mật khẩu mở khóa Lỗi/Khen
+              🔑 Nhập mật khẩu (hoianhtiep) mở khóa
             </button>
           </div>
 
@@ -1095,7 +1002,6 @@
           </div>
         </div>
 
-        <!-- SUB-VIEW 4: THÔNG TIN TÀI KHOẢN & THÀNH VIÊN 23 LỚP -->
         <div id="subSetClasses" class="hidden">
           <div class="panel-card">
             <div class="panel-title">
@@ -1121,7 +1027,6 @@
           </div>
         </div>
 
-        <!-- SUB-VIEW 5: ĐỒNG BỘ GOOGLE SHEETS & SAO LƯU JSON -->
         <div id="subSetCloud" class="hidden">
           <div class="grid-2">
             <div class="panel-card">
@@ -1207,7 +1112,7 @@
                 <input id="userNoteInput" type="text" class="form-control" placeholder="Ví dụ: Đi trễ 10 phút, trực nhật tốt..." />
               </div>
 
-              <button type="button" id="btnSubmitScore" class="btn btn-amber" style="width:100%; min-height:54px; font-size:16px;">
+              <button type="button" id="btnSubmitScore" class="btn btn-amber" style="width:100%; min-height:52px; font-size:16px;">
                 Ghi nhận điểm cho lớp
               </button>
             </div>
@@ -1251,12 +1156,12 @@
     <div class="panel-card" style="width:100%; max-width:420px; margin:0;">
       <div class="panel-title"><span id="unlockModalTitle">Mở Khóa Cài Đặt Trong Tuần</span></div>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
-        Nhập mật khẩu xác nhận để mở khóa chỉnh sửa cài đặt trong tuần này:
+        Nhập mật khẩu <code>hoianhtiep</code> để mở khóa chỉnh sửa:
       </p>
       <form id="unlockSettingsForm">
         <div class="form-group">
-          <label for="unlockPasswordInput">Mật khẩu xác nhận</label>
-          <input id="unlockPasswordInput" type="password" class="form-control" placeholder="Nhập mật khẩu mở khóa..." required />
+          <label for="unlockPasswordInput">Mật khẩu mở khóa</label>
+          <input id="unlockPasswordInput" type="password" class="form-control" placeholder="Nhập hoianhtiep..." required />
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end;">
           <button type="button" id="btnCloseUnlockModal" class="btn btn-outline">Hủy</button>
@@ -1302,7 +1207,7 @@
           2. Nhập nhanh hàng loạt học sinh từ Excel (Copy & Paste)
         </div>
         <p style="font-size:12.5px; color:#78350f; margin-bottom:8px;">
-          Copy danh sách từ Excel (mỗi dòng 1 học sinh; có thể chỉ có cột <strong>Họ và tên</strong> hoặc nhiều cột cách nhau bằng Tab: <code>Họ tên [Tab] Mã HS [Tab] Ngày sinh [Tab] Giới tính [Tab] Địa chỉ</code>) rồi dán vào ô dưới:
+          Copy danh sách từ Excel (mỗi dòng 1 học sinh; có thể chỉ có cột <strong>Họ và tên</strong> hoặc nhiều cột cách nhau bằng Tab) rồi dán vào ô dưới:
         </p>
         <textarea id="bulkStudentsTextarea" rows="3" class="form-control" style="min-height:76px; font-size:13.5px;" placeholder="Ví dụ:&#10;Nguyễn Văn An&#10;Trần Thị Bình&#10;Lê Hoàng Nam"></textarea>
         <div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
@@ -1646,8 +1551,6 @@
     let activeMonday = getMondayKey(activeDate);
     let selectedLeftClass = "10A1";
     let selectedStatusLeft = "10A1";
-    let selectedAdminCritId = state.criteria[0] ? state.criteria[0].id : null;
-    let selectedUserCritId = state.criteria[0] ? state.criteria[0].id : null;
     let rankSortedFlag = true;
     let editingClassCode = null;
     let cloudPollTimer = null;
@@ -1899,14 +1802,12 @@
       }
 
       if (currentUser.role === "admin") {
-        // Tài khoản Admin: ẩn tuyệt đối giao diện lớp, chỉ mở đúng 1 tab của Admin
         vClassUser.classList.add("hidden");
         navBar.classList.remove("hidden");
         vStatus.classList.toggle("hidden", currentAdminActiveView !== "viewStatus");
         vRank.classList.toggle("hidden", currentAdminActiveView !== "viewRank");
         vSettings.classList.toggle("hidden", currentAdminActiveView !== "viewSettings");
       } else {
-        // Tài khoản Lớp: ẩn tuyệt đối thanh và 3 màn hình của Admin, chỉ mở giao diện lớp
         navBar.classList.add("hidden");
         vStatus.classList.add("hidden");
         vRank.classList.add("hidden");
@@ -1937,8 +1838,8 @@
       syncTimeAndMidnightReset();
       startCloudAutoPolling();
 
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("appWrap").style.display = "flex";
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appWrap").classList.remove("hidden");
       document.getElementById("loginPass").value = "";
 
       if (acc.role === "admin") {
@@ -1957,8 +1858,8 @@
       criteriaUnlocked = false;
       if (cloudPollTimer) clearInterval(cloudPollTimer);
       applyRoleVisibility();
-      document.getElementById("appWrap").style.display = "none";
-      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("appWrap").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
     });
 
     document.getElementById("btnManualSyncNow").addEventListener("click", () => {
@@ -2043,7 +1944,7 @@
       e.preventDefault();
       const pass = document.getElementById("unlockPasswordInput").value.trim();
       if (pass !== APP_DATA.unlockPassword) {
-        showToast("Mật khẩu mở khóa không chính xác!");
+        showToast("Mật khẩu mở khóa không chính xác (nhập hoianhtiep)!");
         return;
       }
       if (pendingUnlockTarget === "assign") {
@@ -2748,7 +2649,7 @@
       } else {
         assignBanner.classList.remove("unlocked");
         assignStatusTxt.textContent = `🔒 Phân công đang KHÓA CỨNG cho ${weekTitle} để tránh bấm nhầm làm loạn lịch chấm.`;
-        assignLockBtn.textContent = "🔑 Nhập mật khẩu mở khóa phân công";
+        assignLockBtn.textContent = "🔑 Nhập mật khẩu (hoianhtiep) mở khóa";
       }
 
       document.getElementById("btnRandomAssignNoRepeat").disabled = !assignUnlocked;
@@ -2771,8 +2672,8 @@
         critLockBtn.textContent = "🔒 Khóa cứng lại Lỗi/Khen";
       } else {
         critBanner.classList.remove("unlocked");
-        critStatusTxt.textContent = `🔒 Danh mục Lỗi (-) & Khen (+) đang KHÓA CỨNG trong ${weekTitle} để giữ chuẩn điểm.`;
-        critLockBtn.textContent = "🔑 Nhập mật khẩu mở khóa Lỗi/Khen";
+        critStatusTxt.textContent = `🔒 Danh mục Lỗi (-) & Khen (+) đang KHÓA CỨNG trong ${weekTitle}.`;
+        critLockBtn.textContent = "🔑 Nhập mật khẩu (hoianhtiep) mở khóa";
       }
 
       document.getElementById("critName").disabled = !criteriaUnlocked;
@@ -2880,31 +2781,6 @@
           if (c === leftTarget) opt.selected = true;
           selAssign.appendChild(opt);
         }
-      });
-
-      const stuSel = document.getElementById("adminQuickStudent");
-      stuSel.innerHTML = `<option value="">-- Chọn học sinh lớp ${targetObj.code} (${targetObj.students.length} HS) --</option>`;
-      targetObj.students.forEach(s => {
-        const opt = document.createElement("option");
-        opt.value = s.ho_ten;
-        opt.textContent = `${s.stt}. ${s.ho_ten}`;
-        stuSel.appendChild(opt);
-      });
-
-      renderCriteriaActionButtons("adminMinusBtns", "adminPlusBtns", selectedAdminCritId, (critId) => {
-        selectedAdminCritId = critId;
-        const crit = state.criteria.find(x => x.id === critId);
-        if (!crit) return;
-        const stuName = document.getElementById("adminQuickStudent").value;
-        const note = document.getElementById("adminQuickNote").value.trim();
-        recordScoreEntry({
-          scorerClass: leftObj.code,
-          targetClass: targetObj.code,
-          studentName: stuName || "Tập thể lớp",
-          crit,
-          note
-        });
-        document.getElementById("adminQuickNote").value = "";
       });
     }
 
@@ -3044,7 +2920,6 @@
       if (!name) return;
       const newItem = { id: "crit_" + Date.now(), name, type, points };
       state.criteria.push(newItem);
-      if (!selectedAdminCritId) selectedAdminCritId = newItem.id;
       if (!selectedUserCritId) selectedUserCritId = newItem.id;
       document.getElementById("critName").value = "";
       saveState();
