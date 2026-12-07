@@ -3480,35 +3480,39 @@
       });
     });
 
-    function populateUserStudentSelect(targetClass) {
+function populateUserStudentSelect(targetClass) {
       const kw = (document.getElementById("userStudentSearch").value || "").trim().toLowerCase();
       const sel = document.getElementById("userStudentSelect");
       const prevVal = sel.value;
       sel.innerHTML = "";
+
+      // Luôn đặt lựa chọn tập thể lớp ở trên cùng cho lỗi/khen chung của cả lớp
+      const collectiveLabel = targetClass.students.length
+        ? `-- Tập thể lớp ${targetClass.code} (Cả lớp) --`
+        : `-- Tập thể lớp ${targetClass.code} (Chưa nhập DS HS) --`;
+      const collectiveOpt = document.createElement("option");
+      collectiveOpt.value = "Tập thể lớp";
+      collectiveOpt.textContent = collectiveLabel;
+      sel.appendChild(collectiveOpt);
 
       const list = targetClass.students.filter(s => {
         if (!kw) return true;
         return String(s.ho_ten || "").toLowerCase().includes(kw) || String(s.stt || "").includes(kw);
       });
 
-      if (!list.length) {
+      list.forEach(s => {
         const opt = document.createElement("option");
-        opt.value = "Tập thể lớp " + targetClass.code;
-        opt.textContent = `Tập thể lớp ${targetClass.code} (chưa nhập DS HS)`;
+        opt.value = s.ho_ten;
+        opt.textContent = `${s.stt}. ${s.ho_ten}`;
         sel.appendChild(opt);
-      } else {
-        list.forEach(s => {
-          const opt = document.createElement("option");
-          opt.value = s.ho_ten;
-          opt.textContent = `${s.stt}. ${s.ho_ten}`;
-          sel.appendChild(opt);
-        });
-      }
+      });
+
       if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
         sel.value = prevVal;
+      } else {
+        sel.value = "Tập thể lớp";
       }
     }
-
     document.getElementById("userStudentSearch").addEventListener("input", () => {
       const myClass = getClassObj(currentUser.username.toUpperCase());
       populateUserStudentSelect(getClassObj(getAssignedTargetForClass(myClass.code)));
