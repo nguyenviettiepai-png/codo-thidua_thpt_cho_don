@@ -737,6 +737,12 @@
       gap: 18px;
     }
 
+    .grid-3-compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
     .main-footer {
       background: linear-gradient(120deg, var(--navy-950), var(--navy-900));
       color: #e2e8f0;
@@ -893,7 +899,12 @@
 
           <div class="flag-duty-strip">
             <div class="flag-duty-text" id="flagDutyDisplayAssign">Lịch phân công cờ đỏ tuần: ....</div>
-            <span class="pill pill-ok">23 lớp • 2 cột trái / phải</span>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <button type="button" id="btnRandomAssignNoRepeat" class="btn btn-amber btn-sm">
+                🎲 Phân công ngẫu nhiên (Không trùng lần trước)
+              </button>
+              <span class="pill pill-ok">23 lớp • 2 cột trái / phải</span>
+            </div>
           </div>
 
           <div class="two-col-arena">
@@ -1107,19 +1118,20 @@
 
         <div class="panel-card">
           <div class="panel-title">
-            <span>Thông Tin Tài Khoản 23 Lớp (10A1 → 12A7) & Reset Mật Khẩu</span>
+            <span>Thông Tin Tài Khoản & Thành Viên 23 Lớp (10A1 → 12A7)</span>
             <button id="btnResetAllPass123" class="btn btn-danger btn-sm">Reset toàn bộ mật khẩu lớp về 123</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Tài khoản</th>
+                  <th>Lớp / TK</th>
                   <th>Chấm lớp</th>
-                  <th>Tên người được giao TK</th>
+                  <th>GVCN & Sĩ số</th>
+                  <th>Người được giao TK</th>
                   <th>Số điện thoại</th>
                   <th>Mật khẩu</th>
-                  <th>Lưu / Reset</th>
+                  <th>Thao tác</th>
                 </tr>
               </thead>
               <tbody id="settingsAccountsBody"></tbody>
@@ -1205,6 +1217,99 @@
         <span>Bản quyền: Nguyễn Viết Tiệp</span>
       </div>
     </footer>
+  </div>
+
+  <!-- MODAL: SỬA THÔNG TIN LỚP & THÀNH VIÊN LỚP (GVCN, CÁN BỘ, DANH SÁCH HỌC SINH) -->
+  <div id="classMembersModal" class="modal-backdrop hidden">
+    <div class="panel-card" style="width:100%; max-width:860px; max-height:92vh; overflow-y:auto; margin:0;">
+      <div class="panel-title">
+        <span id="classMembersModalTitle">Sửa Thông Tin Lớp & Thành Viên</span>
+        <button type="button" id="btnCloseClassMembersModal" class="btn btn-outline btn-sm">Đóng</button>
+      </div>
+
+      <!-- Thông tin chung của lớp & GVCN -->
+      <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; margin-bottom:16px;">
+        <div style="font-size:14.5px; font-weight:800; color:var(--navy-900); margin-bottom:10px;">
+          1. Thông tin Giáo viên chủ nhiệm & Cán bộ quản lý tài khoản lớp
+        </div>
+        <div class="grid-3-compact">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="modalGvcnInput">Giáo viên chủ nhiệm (GVCN)</label>
+            <input id="modalGvcnInput" type="text" class="form-control" style="min-height:42px;" placeholder="Họ và tên GVCN..." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="modalHolderInput">Người được giao tài khoản</label>
+            <input id="modalHolderInput" type="text" class="form-control" style="min-height:42px;" placeholder="Bí thư / Lớp trưởng / GVCN..." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="modalPhoneInput">Số điện thoại liên hệ</label>
+            <input id="modalPhoneInput" type="text" class="form-control" style="min-height:42px;" placeholder="Số điện thoại..." />
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+          <button type="button" id="btnSaveClassMeta" class="btn btn-primary btn-sm">Lưu thông tin GVCN & Cán bộ lớp</button>
+        </div>
+      </div>
+
+      <!-- Thêm / Sửa thành viên học sinh -->
+      <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:14px; padding:14px; margin-bottom:16px;">
+        <div style="font-size:14.5px; font-weight:800; color:var(--navy-900); margin-bottom:10px;" id="memberFormHeading">
+          2. Thêm thành viên (học sinh) mới vào lớp
+        </div>
+        <input type="hidden" id="editingStudentIndex" value="-1" />
+        <div class="grid-3-compact">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="stuNameInput">Họ và tên học sinh *</label>
+            <input id="stuNameInput" type="text" class="form-control" style="min-height:42px;" placeholder="Ví dụ: Nguyễn Văn An" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="stuCodeInput">Mã học sinh</label>
+            <input id="stuCodeInput" type="text" class="form-control" style="min-height:42px;" placeholder="Mã định danh / Mã HS" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="stuDobInput">Ngày sinh</label>
+            <input id="stuDobInput" type="text" class="form-control" style="min-height:42px;" placeholder="dd/mm/yyyy" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="stuGenderInput">Giới tính</label>
+            <select id="stuGenderInput" class="form-control" style="min-height:42px;">
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0; grid-column: span 2;">
+            <label for="stuAddressInput">Địa chỉ</label>
+            <input id="stuAddressInput" type="text" class="form-control" style="min-height:42px;" placeholder="Thôn / Xã..." />
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" id="btnCancelEditMember" class="btn btn-outline btn-sm hidden">Hủy sửa</button>
+          <button type="button" id="btnSaveMember" class="btn btn-success btn-sm">+ Thêm thành viên vào lớp</button>
+        </div>
+      </div>
+
+      <!-- Bảng danh sách thành viên lớp -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <strong style="font-size:15px; color:var(--navy-950);" id="memberListCountLabel">Danh sách thành viên lớp (0 học sinh)</strong>
+        <input id="modalMemberSearch" type="text" class="form-control" style="max-width:260px; min-height:38px; padding:6px 12px;" placeholder="Tìm tên học sinh trong lớp..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px;">STT</th>
+              <th>Họ và tên</th>
+              <th>Mã HS</th>
+              <th>Ngày sinh</th>
+              <th>Giới tính</th>
+              <th>Địa chỉ</th>
+              <th style="width:130px;">Sửa / Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="classMembersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: CHI TIẾT ĐIỂM TOP LỚP -->
@@ -1447,7 +1552,8 @@
         criteria: APP_DATA.criteria.map(c => ({ ...c })),
         weekScores,
         logs: [],
-        dayResetMarks: {}
+        dayResetMarks: {},
+        prevAssignments: {}
       };
     }
 
@@ -1460,6 +1566,7 @@
     let selectedAdminCritId = state.criteria[0] ? state.criteria[0].id : null;
     let selectedUserCritId = state.criteria[0] ? state.criteria[0].id : null;
     let rankSortedFlag = true;
+    let editingClassCode = null;
 
     function loadState() {
       try {
@@ -1467,6 +1574,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.classes) && parsed.classes.length === 23) {
+            if (!parsed.prevAssignments) parsed.prevAssignments = {};
             return parsed;
           }
         }
@@ -1612,6 +1720,83 @@
         renderClassUserView();
       }
     }
+
+    // ==================== PHÂN CÔNG NGẪU NHIÊN KHÔNG TRÙNG BẤT CỨ CẶP NÀO CỦA LẦN TRƯỚC ====================
+    function generateConstrainedDerangement(codes, forbiddenMap) {
+      const n = codes.length;
+      // Thử ngẫu nhiên nhanh (Fisher-Yates) tối đa 400 lần
+      for (let attempt = 0; attempt < 400; attempt++) {
+        const pool = codes.slice();
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        let valid = true;
+        for (let i = 0; i < n; i++) {
+          const left = codes[i];
+          const right = pool[i];
+          if (right === left || forbiddenMap[left] === right) {
+            valid = false;
+            break;
+          }
+        }
+        if (valid) {
+          const res = {};
+          for (let i = 0; i < n; i++) res[codes[i]] = pool[i];
+          return res;
+        }
+      }
+
+      // Dự phòng quay lui (Backtracking) đảm bảo 100% tìm được nghiệm hợp lệ
+      const order = codes.slice().sort(() => Math.random() - 0.5);
+      const used = new Set();
+      const result = {};
+
+      function backtrack(idx) {
+        if (idx === order.length) return true;
+        const left = order[idx];
+        const candidates = codes
+          .filter(c => c !== left && forbiddenMap[left] !== c && !used.has(c))
+          .sort(() => Math.random() - 0.5);
+        for (const cand of candidates) {
+          used.add(cand);
+          result[left] = cand;
+          if (backtrack(idx + 1)) return true;
+          used.delete(cand);
+        }
+        return false;
+      }
+
+      if (backtrack(0)) return result;
+      return null;
+    }
+
+    document.getElementById("btnRandomAssignNoRepeat").addEventListener("click", () => {
+      // Lưu lại bảng cặp hiện tại làm mốc cấm lặp cho lần mới
+      const currentPairs = {};
+      state.classes.forEach(c => {
+        currentPairs[c.code] = c.assignedTarget;
+      });
+
+      const nextPairs = generateConstrainedDerangement(DEFAULT_23_CLASSES, currentPairs);
+      if (!nextPairs) {
+        showToast("Không tìm được tổ hợp phù hợp, vui lòng bấm lại!");
+        return;
+      }
+
+      state.prevAssignments = currentPairs;
+      state.classes.forEach(c => {
+        if (nextPairs[c.code]) {
+          c.assignedTarget = nextPairs[c.code];
+        }
+      });
+
+      saveState();
+      renderActiveWorkspace();
+      showToast("Đã phân công ngẫu nhiên 23 cặp lớp mới — Không trùng bất kỳ cặp nào của lần trước!");
+    });
 
     // ==================== ADMIN VIEW 1: PHÂN CÔNG CHẤM ====================
     function renderAdminAssignView() {
@@ -1944,7 +2129,6 @@
         listEl.appendChild(row);
       });
 
-      // Thống kê học sinh vi phạm tuần
       const violMap = {};
       state.logs
         .filter(l => l.weekMonday === activeMonday && l.delta < 0)
@@ -1988,7 +2172,6 @@
         });
       }
 
-      // Nhật ký tuần
       const wBody = document.getElementById("adminWeekLogsBody");
       wBody.innerHTML = "";
       const weekLogs = state.logs.filter(l => l.weekMonday === activeMonday);
@@ -2038,7 +2221,6 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      // Nền tổng thể
       const bgGrad = ctx.createLinearGradient(0, 0, width, height);
       bgGrad.addColorStop(0, "#09132b");
       bgGrad.addColorStop(0.5, "#16367d");
@@ -2046,7 +2228,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Banner đầu trang
       drawRoundRect(ctx, 36, 28, width - 72, 168, 22);
       const bannerGrad = ctx.createLinearGradient(36, 28, width - 36, 196);
       bannerGrad.addColorStop(0, "#ea580c");
@@ -2070,24 +2251,17 @@
       ctx.font = "600 18px Arial, sans-serif";
       ctx.fillText(state.flagDutyText || "", width / 2, 162);
 
-      // Danh sách Top 1 -> 23
       let y = headerH + 10;
       rows.forEach((r, idx) => {
         const rank = idx + 1;
         drawRoundRect(ctx, 36, y, width - 72, rowH - 8, 12);
 
-        if (rank === 1) {
-          ctx.fillStyle = "#fef3c7";
-        } else if (rank === 2) {
-          ctx.fillStyle = "#f1f5f9";
-        } else if (rank === 3) {
-          ctx.fillStyle = "#ffedd5";
-        } else {
-          ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
-        }
+        if (rank === 1) ctx.fillStyle = "#fef3c7";
+        else if (rank === 2) ctx.fillStyle = "#f1f5f9";
+        else if (rank === 3) ctx.fillStyle = "#ffedd5";
+        else ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
         ctx.fill();
 
-        // Huy hiệu hạng
         drawRoundRect(ctx, 48, y + 6, 74, rowH - 20, 9);
         ctx.fillStyle = rank === 1 ? "#d97706" : (rank === 2 ? "#475569" : (rank === 3 ? "#c2410c" : "#1e3a8a"));
         ctx.fill();
@@ -2098,7 +2272,6 @@
         const rankTag = rank === 1 ? "TOP 1" : (rank === 2 ? "TOP 2" : (rank === 3 ? "TOP 3" : `#${rank}`));
         ctx.fillText(rankTag, 85, y + 30);
 
-        // Tên lớp & GVCN
         ctx.textAlign = "left";
         ctx.fillStyle = "#0f172a";
         ctx.font = "900 21px Arial, sans-serif";
@@ -2108,7 +2281,6 @@
         ctx.font = "600 16px Arial, sans-serif";
         ctx.fillText(`GVCN: ${r.gvcn}  |  Cộng: +${r.plusSum}đ  |  Trừ: ${r.minusSum}đ`, 255, y + 30);
 
-        // Nhãn trạng thái & Tổng điểm
         let statusTxt = "Đạt";
         let statusColor = "#0369a1";
         if (r.score <= warnT) {
@@ -2131,7 +2303,6 @@
         y += rowH;
       });
 
-      // Footer ảnh
       ctx.fillStyle = "#fde68a";
       ctx.textAlign = "center";
       ctx.font = "700 17px Arial, sans-serif";
@@ -2166,7 +2337,7 @@
       showToast(`Đã khởi tạo ${base} điểm cho toàn bộ 23 lớp (Tuần ${formatVNDate(activeMonday)})`);
     });
 
-    // ==================== ADMIN VIEW 4: CÀI ĐẶT ADMIN ====================
+    // ==================== ADMIN VIEW 4: CÀI ĐẶT ADMIN & SỬA THÔNG TIN THÀNH VIÊN LỚP ====================
     function renderAdminSettingsView() {
       document.getElementById("setFlagDuty").value = state.flagDutyText || "";
       document.getElementById("setBaseScore").value = state.baseScore || 100;
@@ -2198,10 +2369,15 @@
           tr.innerHTML = `
             <td><strong>${acc.username}</strong></td>
             <td><span class="pill pill-ok">→ ${cls.assignedTarget}</span></td>
+            <td>
+              <div style="font-weight:700; color:var(--navy-900);">${escapeHtml(cls.gvcn || "Chưa cập nhật")}</div>
+              <div style="font-size:12px; color:var(--muted);">${cls.students.length} thành viên</div>
+            </td>
             <td><input id="holder_${acc.username}" type="text" class="form-control" style="min-height:38px; padding:6px 10px;" value="${escapeHtml(acc.holderName || "")}" placeholder="Tên người nhận TK" /></td>
             <td><input id="phone_${acc.username}" type="text" class="form-control" style="min-height:38px; padding:6px 10px;" value="${escapeHtml(acc.phone || "")}" placeholder="Số điện thoại" /></td>
             <td><code>${escapeHtml(acc.password)}</code></td>
             <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-amber btn-sm" onclick="openClassMembersModal('${acc.username}')">👥 Sửa lớp & HS</button>
               <button type="button" class="btn btn-primary btn-sm" onclick="saveClassAccountInfo('${acc.username}')">Lưu</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="resetSingleAccount('${acc.username}')">Reset 123</button>
             </td>
@@ -2217,6 +2393,178 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
     }
+
+    // Modal Quản lý thông tin lớp & thành viên (GVCN + Thêm/Sửa/Xóa HS)
+    window.openClassMembersModal = function(classCode) {
+      editingClassCode = classCode.toUpperCase();
+      const cls = getClassObj(editingClassCode);
+      const acc = getAccountObj(editingClassCode);
+
+      document.getElementById("classMembersModalTitle").textContent = `Quản Lý Thông Tin Lớp ${cls.code} & Thành Viên`;
+      document.getElementById("modalGvcnInput").value = cls.gvcn || "";
+      document.getElementById("modalHolderInput").value = (acc && acc.holderName) || cls.holderName || "";
+      document.getElementById("modalPhoneInput").value = (acc && acc.phone) || cls.phone || "";
+      document.getElementById("modalMemberSearch").value = "";
+
+      resetMemberForm();
+      renderClassMembersTable();
+      document.getElementById("classMembersModal").classList.remove("hidden");
+    };
+
+    function resetMemberForm() {
+      document.getElementById("editingStudentIndex").value = "-1";
+      document.getElementById("memberFormHeading").textContent = "2. Thêm thành viên (học sinh) mới vào lớp";
+      document.getElementById("stuNameInput").value = "";
+      document.getElementById("stuCodeInput").value = "";
+      document.getElementById("stuDobInput").value = "";
+      document.getElementById("stuGenderInput").value = "Nam";
+      document.getElementById("stuAddressInput").value = "";
+      document.getElementById("btnSaveMember").textContent = "+ Thêm thành viên vào lớp";
+      document.getElementById("btnCancelEditMember").classList.add("hidden");
+    }
+
+    function renderClassMembersTable() {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const kw = (document.getElementById("modalMemberSearch").value || "").trim().toLowerCase();
+
+      // Chuẩn hóa lại STT 1..N
+      cls.students.forEach((s, i) => { s.stt = i + 1; });
+
+      document.getElementById("memberListCountLabel").textContent =
+        `Danh sách thành viên lớp ${cls.code} (${cls.students.length} học sinh)`;
+
+      const tbody = document.getElementById("classMembersTableBody");
+      tbody.innerHTML = "";
+
+      const filtered = cls.students
+        .map((s, realIdx) => ({ ...s, realIdx }))
+        .filter(s => {
+          if (!kw) return true;
+          return (
+            String(s.ho_ten || "").toLowerCase().includes(kw) ||
+            String(s.ma_hs || "").toLowerCase().includes(kw) ||
+            String(s.dia_chi || "").toLowerCase().includes(kw)
+          );
+        });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Chưa có thành viên nào khớp từ khóa. Hãy thêm học sinh ở khung phía trên.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${s.stt}</strong></td>
+          <td><strong>${escapeHtml(s.ho_ten)}</strong></td>
+          <td><code>${escapeHtml(s.ma_hs || "")}</code></td>
+          <td>${escapeHtml(s.ngay_sinh || "")}</td>
+          <td>${escapeHtml(s.gioi_tinh || "")}</td>
+          <td>${escapeHtml(s.dia_chi || "")}</td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:34px; padding:4px 10px;" onclick="startEditMember(${s.realIdx})">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm" style="min-height:34px; padding:4px 10px;" onclick="deleteMember(${s.realIdx})">Xóa</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("modalMemberSearch").addEventListener("input", renderClassMembersTable);
+
+    document.getElementById("btnSaveClassMeta").addEventListener("click", () => {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const acc = getAccountObj(editingClassCode);
+
+      const gvcn = document.getElementById("modalGvcnInput").value.trim() || "Chưa cập nhật";
+      const holder = document.getElementById("modalHolderInput").value.trim();
+      const phone = document.getElementById("modalPhoneInput").value.trim();
+
+      cls.gvcn = gvcn;
+      cls.holderName = holder;
+      cls.phone = phone;
+      if (acc) {
+        acc.holderName = holder;
+        acc.phone = phone;
+      }
+      saveState();
+      renderActiveWorkspace();
+      showToast(`Đã cập nhật GVCN & thông tin quản lý lớp ${cls.code}!`);
+    });
+
+    document.getElementById("btnSaveMember").addEventListener("click", () => {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const hoTen = document.getElementById("stuNameInput").value.trim();
+      if (!hoTen) {
+        showToast("Vui lòng nhập họ và tên học sinh!");
+        document.getElementById("stuNameInput").focus();
+        return;
+      }
+
+      const memberObj = {
+        stt: cls.students.length + 1,
+        ma_hs: document.getElementById("stuCodeInput").value.trim(),
+        ho_ten: hoTen,
+        ngay_sinh: document.getElementById("stuDobInput").value.trim(),
+        gioi_tinh: document.getElementById("stuGenderInput").value,
+        dia_chi: document.getElementById("stuAddressInput").value.trim()
+      };
+
+      const editIdx = parseInt(document.getElementById("editingStudentIndex").value, 10);
+      if (editIdx >= 0 && editIdx < cls.students.length) {
+        cls.students[editIdx] = memberObj;
+        showToast(`Đã cập nhật thông tin học sinh ${hoTen}!`);
+      } else {
+        cls.students.push(memberObj);
+        showToast(`Đã thêm ${hoTen} vào lớp ${cls.code}!`);
+      }
+
+      resetMemberForm();
+      saveState();
+      renderClassMembersTable();
+      renderActiveWorkspace();
+    });
+
+    window.startEditMember = function(idx) {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const s = cls.students[idx];
+      if (!s) return;
+
+      document.getElementById("editingStudentIndex").value = String(idx);
+      document.getElementById("memberFormHeading").textContent = `2. Đang sửa thành viên STT #${s.stt}: ${s.ho_ten}`;
+      document.getElementById("stuNameInput").value = s.ho_ten || "";
+      document.getElementById("stuCodeInput").value = s.ma_hs || "";
+      document.getElementById("stuDobInput").value = s.ngay_sinh || "";
+      document.getElementById("stuGenderInput").value = s.gioi_tinh === "Nữ" ? "Nữ" : "Nam";
+      document.getElementById("stuAddressInput").value = s.dia_chi || "";
+      document.getElementById("btnSaveMember").textContent = "Lưu thay đổi thành viên";
+      document.getElementById("btnCancelEditMember").classList.remove("hidden");
+      document.getElementById("stuNameInput").focus();
+    };
+
+    document.getElementById("btnCancelEditMember").addEventListener("click", resetMemberForm);
+
+    window.deleteMember = function(idx) {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const removed = cls.students[idx];
+      if (!removed) return;
+      cls.students.splice(idx, 1);
+      resetMemberForm();
+      saveState();
+      renderClassMembersTable();
+      renderActiveWorkspace();
+      showToast(`Đã xóa ${removed.ho_ten} khỏi lớp ${cls.code}`);
+    };
+
+    document.getElementById("btnCloseClassMembersModal").addEventListener("click", () => {
+      document.getElementById("classMembersModal").classList.add("hidden");
+      editingClassCode = null;
+    });
 
     document.getElementById("generalSettingsForm").addEventListener("submit", (e) => {
       e.preventDefault();
