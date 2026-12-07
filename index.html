@@ -714,15 +714,15 @@
     </header>
 
     <main class="container">
-      <!-- ADMIN 3-VIEW BAR -->
+      <!-- ADMIN 3-VIEW BAR (CHỈ HIỆN KHI ĐĂNG NHẬP ADMIN) -->
       <div id="adminNavBar" class="mode-bar hidden">
-        <button class="mode-tab active" data-view="viewStatus">1. Tình trạng chấm & Vi phạm hôm nay</button>
-        <button class="mode-tab" data-view="viewRank">2. Sắp hạng, Phạt lao động & Báo cáo tuần</button>
-        <button class="mode-tab" data-view="viewSettings">3. Cài đặt Admin</button>
+        <button type="button" class="mode-tab active" data-view="viewStatus">1. Tình trạng chấm & Vi phạm hôm nay</button>
+        <button type="button" class="mode-tab" data-view="viewRank">2. Sắp hạng, Phạt lao động & Báo cáo tuần</button>
+        <button type="button" class="mode-tab" data-view="viewSettings">3. Cài đặt Admin</button>
       </div>
 
-      <!-- ==================== GIAO DIỆN CHÍNH (1): TÌNH TRẠNG CHẤM & VI PHẠM TRONG NGÀY ==================== -->
-      <section id="viewStatus">
+      <!-- ==================== GIAO DIỆN ADMIN (1): TÌNH TRẠNG CHẤM & VI PHẠM TRONG NGÀY ==================== -->
+      <section id="viewStatus" class="hidden">
         <div class="board-frame status-board">
           <div class="board-banner" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); border-color:#042f2e;">
             <h1 id="statusMainBannerTitle">Tình trạng chấm nề nếp hôm nay • THPT Chợ Đồn</h1>
@@ -736,8 +736,8 @@
               <span class="pill pill-ok" id="statusFlagDutyPill">Cờ đỏ: ....</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button id="btnOpenMergeJsonModal" class="btn btn-primary btn-sm">📥 Gộp file JSON từ các lớp</button>
-              <button id="btnResetDayNow" class="btn btn-amber btn-sm">Khôi phục trạng thái chưa chấm ngày này</button>
+              <button type="button" id="btnOpenMergeJsonModal" class="btn btn-primary btn-sm">📥 Gộp file JSON từ các lớp</button>
+              <button type="button" id="btnResetDayNow" class="btn btn-amber btn-sm">Khôi phục trạng thái chưa chấm ngày này</button>
             </div>
           </div>
 
@@ -763,9 +763,14 @@
                   <select id="statusQuickStudent" class="form-control" style="min-height:40px; font-size:13.5px;"></select>
                 </div>
                 <div class="form-group" style="margin-bottom:8px;">
+                  <select id="statusQuickCritSelect" class="form-control" style="min-height:40px; font-size:13.5px;"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:10px;">
                   <input id="statusQuickNote" type="text" class="form-control" style="min-height:40px; font-size:13.5px;" placeholder="Ghi chú nhanh..." />
                 </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;" id="statusQuickCritBtns"></div>
+                <button type="button" id="btnStatusQuickSubmit" class="btn btn-amber btn-sm" style="width:100%;">
+                  Ghi nhận điểm cho lớp
+                </button>
               </div>
             </div>
 
@@ -802,15 +807,15 @@
         </div>
       </section>
 
-      <!-- ==================== GIAO DIỆN (2): SẮP HẠNG, PHẠT LAO ĐỘNG & BÁO CÁO TUẦN ==================== -->
+      <!-- ==================== GIAO DIỆN ADMIN (2): SẮP HẠNG, PHẠT LAO ĐỘNG & BÁO CÁO TUẦN ==================== -->
       <section id="viewRank" class="hidden">
         <div class="panel-card">
           <div class="panel-title">
             <span id="rankBoardHeading">Bảng Xếp Hạng Thi Đua Tuần (Top 1 → Top 23)</span>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button id="btnExportRankPoster" class="btn btn-success">📸 Xuất ảnh xếp hạng & Phạt lao động (Post nhóm)</button>
-              <button id="btnDoSortRank" class="btn btn-amber">Cập nhật xếp hạng</button>
-              <button id="btnInitMonday100" class="btn btn-primary btn-sm">Khởi tạo 100đ đầu tuần</button>
+              <button type="button" id="btnExportRankPoster" class="btn btn-success">📸 Xuất ảnh xếp hạng & Phạt lao động (Post nhóm)</button>
+              <button type="button" id="btnDoSortRank" class="btn btn-amber">Cập nhật xếp hạng</button>
+              <button type="button" id="btnInitMonday100" class="btn btn-primary btn-sm">Khởi tạo 100đ đầu tuần</button>
             </div>
           </div>
 
@@ -908,7 +913,7 @@
         </div>
       </section>
 
-      <!-- ==================== GIAO DIỆN (3): CÀI ĐẶT ADMIN ==================== -->
+      <!-- ==================== GIAO DIỆN ADMIN (3): CÀI ĐẶT ADMIN ==================== -->
       <section id="viewSettings" class="hidden">
         <div class="sub-tab-bar">
           <button type="button" class="sub-tab active" data-subview="subSetGeneral">⚙️ Khai báo Tuần & Ngưỡng</button>
@@ -1008,7 +1013,7 @@
                   <label for="adminAssignSelect">Lớp được phân công cho lớp bên trái (<span id="adminLeftCodeLabel">10A1</span>)</label>
                   <select id="adminAssignSelect" class="form-control" disabled></select>
                 </div>
-                <button id="btnSaveAssign" class="btn btn-primary" style="width:100%; margin-bottom:14px;" disabled>Lưu phân công cặp lớp này</button>
+                <button type="button" id="btnSaveAssign" class="btn btn-primary" style="width:100%; margin-bottom:14px;" disabled>Lưu phân công cặp lớp này</button>
 
                 <div class="form-group">
                   <label for="adminQuickStudent">Chọn học sinh lớp <span id="adminTargetCodeLabel">12A5</span> (tùy chọn ghi chú)</label>
@@ -1095,7 +1100,7 @@
           <div class="panel-card">
             <div class="panel-title">
               <span>Thông Tin Tài Khoản & Thành Viên 23 Lớp (10A1 → 12A7)</span>
-              <button id="btnResetAllPass123" class="btn btn-danger btn-sm">Reset toàn bộ mật khẩu lớp về 123</button>
+              <button type="button" id="btnResetAllPass123" class="btn btn-danger btn-sm">Reset toàn bộ mật khẩu lớp về 123</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -1150,7 +1155,7 @@
         </div>
       </section>
 
-      <!-- ==================== USER (CLASS ACCOUNT) VIEW ==================== -->
+      <!-- ==================== GIAO DIỆN TÀI KHOẢN LỚP (CHỈ HIỆN KHI ĐĂNG NHẬP LỚP) ==================== -->
       <section id="viewClassUser" class="hidden">
         <div class="board-frame">
           <div class="board-banner">
@@ -1172,7 +1177,6 @@
                 <span>1. Chọn học sinh lớp <span id="userTargetClassCode" style="color:var(--navy-600);">12A5</span></span>
               </div>
 
-              <!-- Nút xác nhận lớp trực bình thường (0 vi phạm) để không bị báo đỏ "Chưa chấm" -->
               <div style="background:#ecfdf5; border:1.5px solid #10b981; border-radius:14px; padding:12px; margin-bottom:14px;">
                 <div style="font-size:13px; color:#065f46; font-weight:700; margin-bottom:8px;">
                   Nếu hôm nay lớp <span id="userNormalCheckClassLabel">12A5</span> không có vi phạm và không có điểm cộng:
@@ -1203,7 +1207,7 @@
                 <input id="userNoteInput" type="text" class="form-control" placeholder="Ví dụ: Đi trễ 10 phút, trực nhật tốt..." />
               </div>
 
-              <button id="btnSubmitScore" class="btn btn-amber" style="width:100%; min-height:54px; font-size:16px;">
+              <button type="button" id="btnSubmitScore" class="btn btn-amber" style="width:100%; min-height:54px; font-size:16px;">
                 Ghi nhận điểm cho lớp
               </button>
             </div>
@@ -1293,7 +1297,6 @@
         </div>
       </div>
 
-      <!-- Khung dán nhanh danh sách từ Excel -->
       <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-radius:14px; padding:14px; margin-bottom:16px;">
         <div style="font-size:14.5px; font-weight:800; color:#92400e; margin-bottom:6px;">
           2. Nhập nhanh hàng loạt học sinh từ Excel (Copy & Paste)
@@ -1468,8 +1471,8 @@
       storageKey: "thpt_chodon_thidua_v2",
       schoolName: "TRƯỜNG THPT CHỢ ĐỒN",
       unlockPassword: "hoianhtiep",
-      // Dán URL Web App của Google Apps Script (/exec) vào đây nếu muốn tự động kết nối sẵn cho mọi máy:
-      defaultCloudApiUrl: "https://script.google.com/macros/s/AKfycbwX5mhpvXFXHvAZxby0JOTmeMoG3ogQSuStOv-vXjUh22KoXj27SMj5bQj6fV3ByucbtQ/exec",
+      // Dán URL Web App của Google Apps Script (/exec) vào đây để mọi thiết bị tự kết nối:
+      defaultCloudApiUrl: "",
       defaultAdmin: {
         username: "admin",
         password: "admin123",
@@ -1648,19 +1651,20 @@
     let rankSortedFlag = true;
     let editingClassCode = null;
     let cloudPollTimer = null;
+    let currentAdminActiveView = "viewStatus";
 
     let assignUnlocked = false;
     let criteriaUnlocked = false;
     let pendingUnlockTarget = null;
 
     function getCloudApiUrl() {
-      const saved = localStorage.getItem(CLOUD_URL_STORAGE_KEY);
-      if (saved && saved.trim()) return saved.trim();
       const paramUrl = new URLSearchParams(window.location.search).get("api");
       if (paramUrl && paramUrl.trim()) {
         localStorage.setItem(CLOUD_URL_STORAGE_KEY, paramUrl.trim());
         return paramUrl.trim();
       }
+      const saved = localStorage.getItem(CLOUD_URL_STORAGE_KEY);
+      if (saved && saved.trim()) return saved.trim();
       return (APP_DATA.defaultCloudApiUrl || "").trim();
     }
 
@@ -1877,6 +1881,40 @@
         .replace(/>/g, "&gt;");
     }
 
+    // ==================== TÁCH BẠCH GIAO DIỆN ADMIN & TÀI KHOẢN LỚP ====================
+    function applyRoleVisibility() {
+      const navBar = document.getElementById("adminNavBar");
+      const vStatus = document.getElementById("viewStatus");
+      const vRank = document.getElementById("viewRank");
+      const vSettings = document.getElementById("viewSettings");
+      const vClassUser = document.getElementById("viewClassUser");
+
+      if (!currentUser) {
+        navBar.classList.add("hidden");
+        vStatus.classList.add("hidden");
+        vRank.classList.add("hidden");
+        vSettings.classList.add("hidden");
+        vClassUser.classList.add("hidden");
+        return;
+      }
+
+      if (currentUser.role === "admin") {
+        // Tài khoản Admin: ẩn tuyệt đối giao diện lớp, chỉ mở đúng 1 tab của Admin
+        vClassUser.classList.add("hidden");
+        navBar.classList.remove("hidden");
+        vStatus.classList.toggle("hidden", currentAdminActiveView !== "viewStatus");
+        vRank.classList.toggle("hidden", currentAdminActiveView !== "viewRank");
+        vSettings.classList.toggle("hidden", currentAdminActiveView !== "viewSettings");
+      } else {
+        // Tài khoản Lớp: ẩn tuyệt đối thanh và 3 màn hình của Admin, chỉ mở giao diện lớp
+        navBar.classList.add("hidden");
+        vStatus.classList.add("hidden");
+        vRank.classList.add("hidden");
+        vSettings.classList.add("hidden");
+        vClassUser.classList.remove("hidden");
+      }
+    }
+
     // ==================== LOGIN & LOGOUT ====================
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1904,20 +1942,13 @@
       document.getElementById("loginPass").value = "";
 
       if (acc.role === "admin") {
-        document.getElementById("sessionBadge").textContent = `Quản trị viên: ${acc.username} • ${getFullWeekTitle()}`;
-        document.getElementById("adminNavBar").classList.remove("hidden");
-        switchAdminView("viewStatus");
-      } else {
-        const cls = getClassObj(acc.username.toUpperCase());
-        const targetCode = getAssignedTargetForClass(cls.code);
-        document.getElementById("sessionBadge").textContent = `Lớp ${cls.code} • ${getFullWeekTitle()} • Chấm lớp ${targetCode}`;
-        document.getElementById("adminNavBar").classList.add("hidden");
-        ["viewStatus", "viewRank", "viewSettings"].forEach(id => {
-          document.getElementById(id).classList.add("hidden");
+        currentAdminActiveView = "viewStatus";
+        document.querySelectorAll(".mode-tab").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.view === "viewStatus");
         });
-        document.getElementById("viewClassUser").classList.remove("hidden");
-        renderClassUserView();
       }
+      applyRoleVisibility();
+      renderActiveWorkspace();
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => {
@@ -1925,6 +1956,7 @@
       assignUnlocked = false;
       criteriaUnlocked = false;
       if (cloudPollTimer) clearInterval(cloudPollTimer);
+      applyRoleVisibility();
       document.getElementById("appWrap").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
     });
@@ -1948,12 +1980,12 @@
     });
 
     function switchAdminView(viewId) {
+      if (!currentUser || currentUser.role !== "admin") return;
+      currentAdminActiveView = viewId;
       document.querySelectorAll(".mode-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewId);
       });
-      ["viewStatus", "viewRank", "viewSettings"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== viewId);
-      });
+      applyRoleVisibility();
       if (viewId === "viewRank") rankSortedFlag = true;
       renderActiveWorkspace();
     }
@@ -1977,12 +2009,14 @@
 
     function renderActiveWorkspace() {
       syncTimeAndMidnightReset();
+      applyRoleVisibility();
       if (!currentUser) return;
+
       if (currentUser.role === "admin") {
         document.getElementById("sessionBadge").textContent = `Quản trị viên: ${currentUser.username} • ${getFullWeekTitle()}`;
-        renderAdminStatusView();
-        renderAdminRankView();
-        renderAdminSettingsView();
+        if (currentAdminActiveView === "viewStatus") renderAdminStatusView();
+        else if (currentAdminActiveView === "viewRank") renderAdminRankView();
+        else if (currentAdminActiveView === "viewSettings") renderAdminSettingsView();
       } else {
         renderClassUserView();
       }
@@ -2044,7 +2078,7 @@
       }
     });
 
-    // ==================== GIAO DIỆN CHÍNH (1): TÌNH TRẠNG CHẤM & VI PHẠM TRONG NGÀY ====================
+    // ==================== GIAO DIỆN ADMIN (1): TÌNH TRẠNG CHẤM & VI PHẠM TRONG NGÀY ====================
     function renderAdminStatusView() {
       const weekTitle = getFullWeekTitle();
       document.getElementById("statusMainBannerTitle").textContent =
@@ -2116,7 +2150,6 @@
         <p><strong>Số điện thoại nhắc:</strong> ${focusAcc && focusAcc.phone ? escapeHtml(focusAcc.phone) : (escapeHtml(focusLeft.phone) || "Chưa nhập SĐT")}</p>
       `;
 
-      // Nạp danh sách HS & nút chấm nhanh cho Admin ngay tại Tab 1
       const qStuSel = document.getElementById("statusQuickStudent");
       qStuSel.innerHTML = `<option value="">-- Tập thể lớp ${focusTarget} (${targetObj.students.length} HS) --</option>`;
       targetObj.students.forEach(s => {
@@ -2126,31 +2159,16 @@
         qStuSel.appendChild(opt);
       });
 
-      const qCritWrap = document.getElementById("statusQuickCritBtns");
-      qCritWrap.innerHTML = "";
+      const qCritSel = document.getElementById("statusQuickCritSelect");
+      qCritSel.innerHTML = "";
       state.criteria.forEach(crit => {
-        const isMinus = crit.type === "minus";
-        const delta = isMinus ? -Math.abs(crit.points) : Math.abs(crit.points);
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `btn btn-xs ${isMinus ? "btn-danger" : "btn-success"}`;
-        b.textContent = `${crit.name} (${delta > 0 ? "+" + delta : delta}đ)`;
-        b.addEventListener("click", () => {
-          const stu = document.getElementById("statusQuickStudent").value || "Tập thể lớp";
-          const note = document.getElementById("statusQuickNote").value.trim();
-          recordScoreEntry({
-            scorerClass: focusLeft.code,
-            targetClass: focusTarget,
-            studentName: stu,
-            crit,
-            note
-          });
-          document.getElementById("statusQuickNote").value = "";
-        });
-        qCritWrap.appendChild(b);
+        const delta = crit.type === "minus" ? -Math.abs(crit.points) : Math.abs(crit.points);
+        const opt = document.createElement("option");
+        opt.value = crit.id;
+        opt.textContent = `${crit.name} (${delta > 0 ? "+" + delta : delta}đ)`;
+        qCritSel.appendChild(opt);
       });
 
-      // Render bảng các vi phạm / ghi nhận điểm trong ngày activeDate (kèm nút Sửa / Xóa cho Admin)
       const dayLogs = state.logs.filter(l => l.dateKey === activeDate);
       const minusDayLogs = dayLogs.filter(l => l.delta < 0);
       document.getElementById("dailyViolationsTitle").textContent =
@@ -2184,6 +2202,24 @@
       }
     }
 
+    document.getElementById("btnStatusQuickSubmit").addEventListener("click", () => {
+      const focusLeft = getClassObj(selectedStatusLeft);
+      const focusTarget = getAssignedTargetForClass(focusLeft.code);
+      const critId = document.getElementById("statusQuickCritSelect").value;
+      const crit = state.criteria.find(x => x.id === critId);
+      if (!crit) return;
+      const stu = document.getElementById("statusQuickStudent").value || "Tập thể lớp";
+      const note = document.getElementById("statusQuickNote").value.trim();
+      recordScoreEntry({
+        scorerClass: focusLeft.code,
+        targetClass: focusTarget,
+        studentName: stu,
+        crit,
+        note
+      });
+      document.getElementById("statusQuickNote").value = "";
+    });
+
     document.getElementById("btnResetDayNow").addEventListener("click", () => {
       state.dayResetMarks[activeDate] = Date.now();
       saveState();
@@ -2205,7 +2241,7 @@
       showToast(`Đã xóa bản ghi của lớp ${removed.targetClass} và tính lại điểm!`);
     };
 
-    // ==================== GIAO DIỆN (2): SẮP HẠNG, PHẠT LAO ĐỘNG & BÁO CÁO TUẦN ====================
+    // ==================== GIAO DIỆN ADMIN (2): SẮP HẠNG, PHẠT LAO ĐỘNG & BÁO CÁO TUẦN ====================
     function getSortedRankingRows() {
       const weekScores = state.weekScores[activeMonday] || {};
       const rows = DEFAULT_23_CLASSES.map(code => {
@@ -2300,7 +2336,6 @@
       const laborList = getWeekLaborPenalties(activeMonday);
       const laborClassSet = new Set(laborList.map(item => item.code));
 
-      // Cảnh báo nếu điểm thay đổi sau khi đã chốt DS phạt lao động
       const staleWarnEl = document.getElementById("laborStaleWarning");
       if (laborList.length > 0 && (state.lastScoreChangedAt || 0) > (state.lastLaborAppliedAt || 0)) {
         staleWarnEl.classList.remove("hidden");
@@ -2689,7 +2724,7 @@
       showToast(`Đã khởi tạo ${base} điểm cho toàn bộ 23 lớp (${getFullWeekTitle()})`);
     });
 
-    // ==================== GIAO DIỆN (3): CÀI ĐẶT ADMIN ====================
+    // ==================== GIAO DIỆN ADMIN (3): CÀI ĐẶT ADMIN ====================
     function renderAdminSettingsView() {
       const weekTitle = getFullWeekTitle();
       const wMeta = getWeekMeta(activeMonday);
@@ -2873,10 +2908,6 @@
       });
     }
 
-    // Thuật toán phân công ngẫu nhiên:
-    // 1) Không tự chấm (right !== left)
-    // 2) Không trùng cặp liền trước (forbiddenMap[left] !== right)
-    // 3) Không chấm chéo đối xứng 2 chiều (nếu A -> B thì cấm B -> A)
     function generateConstrainedDerangement(codes, forbiddenMap) {
       const n = codes.length;
       for (let attempt = 0; attempt < 800; attempt++) {
@@ -3060,7 +3091,6 @@
       syncTimeAndMidnightReset();
       const delta = crit.type === "minus" ? -Math.abs(crit.points) : (crit.type === "plus" ? Math.abs(crit.points) : 0);
 
-      // Chống bấm nhầm trùng lặp trong 3 phút
       const nowMs = Date.now();
       const isDuplicate = state.logs.some(
         l => l.dateKey === activeDate &&
@@ -3216,7 +3246,6 @@
       const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       return lines.map((line, i) => {
         const cols = line.split("\t").map(c => c.trim());
-        // Nếu người dùng copy cả cột STT ở đầu (số nguyên) thì tự nhận diện
         let offset = 0;
         if (cols.length > 1 && /^\d+$/.test(cols[0]) && cols[0].length <= 2) {
           offset = 1;
@@ -3510,7 +3539,6 @@
       }
     }
 
-    // Nút xác nhận lớp trực bình thường hôm nay (0 vi phạm)
     document.getElementById("btnConfirmNormalDay").addEventListener("click", () => {
       const myClass = getClassObj(currentUser.username.toUpperCase());
       const targetClass = getClassObj(getAssignedTargetForClass(myClass.code));
