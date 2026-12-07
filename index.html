@@ -34,11 +34,7 @@
       --glow-red: 0 0 0 3px rgba(244, 63, 94, 0.35), 0 14px 28px rgba(225, 29, 72, 0.28);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -53,9 +49,7 @@
       overflow-x: hidden;
     }
 
-    button, input, select {
-      font-family: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; }
 
     .school-logo {
       width: 54px;
@@ -94,13 +88,7 @@
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
-    .btn:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
     .btn::after {
       content: "";
       position: absolute;
@@ -110,67 +98,24 @@
       transition: transform 0.55s ease;
       pointer-events: none;
     }
-
     .btn:hover::after { transform: translateX(120%); }
     .btn:hover { transform: translateY(-3px) scale(1.02); }
     .btn:active { transform: translateY(0) scale(0.97); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3); }
     .btn-primary:hover { box-shadow: var(--glow-blue); }
-
-    .btn-amber {
-      background: linear-gradient(135deg, #f97316, #eab308);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.32);
-    }
+    .btn-amber { background: linear-gradient(135deg, #f97316, #eab308); color: #fff; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.32); }
     .btn-amber:hover { box-shadow: var(--glow-gold); }
-
-    .btn-success {
-      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
-    }
+    .btn-success { background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500)); color: #fff; box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28); }
     .btn-success:hover { box-shadow: var(--glow-green); }
-
-    .btn-danger {
-      background: linear-gradient(135deg, var(--rose-600), var(--rose-500));
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.28);
-    }
+    .btn-danger { background: linear-gradient(135deg, var(--rose-600), var(--rose-500)); color: #fff; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.28); }
     .btn-danger:hover { box-shadow: var(--glow-red); }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(8px);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.26);
-      border-color: #fff;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--ink);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover {
-      border-color: var(--navy-600);
-      color: var(--navy-800);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.16);
-    }
-
-    .btn-sm {
-      min-height: 40px;
-      padding: 7px 14px;
-      font-size: 13.5px;
-    }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); border-color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--navy-600); color: var(--navy-800); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.16); }
+    .btn-sm { min-height: 40px; padding: 7px 14px; font-size: 13.5px; }
+    .btn-xs { min-height: 32px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
 
     /* Login Screen */
     .login-screen {
@@ -202,24 +147,12 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .login-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
+    .login-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .login-top h1 { font-size: 19px; font-weight: 800; color: var(--navy-950); }
     .login-top p { font-size: 13px; color: var(--muted); font-weight: 600; }
 
     .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: var(--navy-950);
-    }
+    .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--navy-950); }
 
     .form-control {
       width: 100%;
@@ -233,25 +166,12 @@
       transition: all 0.2s ease;
     }
 
-    .form-control:disabled {
-      background: #f1f5f9;
-      color: #64748b;
-      cursor: not-allowed;
-    }
-
+    .form-control:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
     .form-control:hover:not(:disabled) { border-color: var(--navy-600); }
-    .form-control:focus {
-      outline: none;
-      border-color: var(--navy-600);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
-    }
+    .form-control:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
 
     /* Main Shell */
-    .app-wrap {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-    }
+    .app-wrap { display: none; flex: 1; flex-direction: column; }
 
     .main-header {
       background: linear-gradient(120deg, var(--navy-950) 0%, var(--navy-800) 60%, #1e40af 100%);
@@ -278,12 +198,7 @@
     .brand-cluster h2 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
     .brand-cluster small { display: block; font-size: 12.5px; color: #fde68a; font-weight: 600; }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .week-badge {
       background: rgba(255, 255, 255, 0.15);
@@ -307,21 +222,26 @@
       font-size: 12.5px;
     }
 
-    .container {
-      flex: 1;
-      width: 100%;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 20px;
+    .sync-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid #34d399;
+      color: #a7f3d0;
     }
 
-    /* Mode Switcher Bar */
-    .mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+    .sync-pill.local-only {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      color: #fde68a;
     }
+
+    .container { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 20px; }
+
+    /* Mode Switcher Bar */
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 
     .mode-tab {
       position: relative;
@@ -342,12 +262,7 @@
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mode-tab:hover {
-      transform: translateY(-3px) scale(1.03);
-      border-color: var(--navy-600);
-      box-shadow: var(--glow-blue);
-    }
-
+    .mode-tab:hover { transform: translateY(-3px) scale(1.03); border-color: var(--navy-600); box-shadow: var(--glow-blue); }
     .mode-tab.active {
       background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
@@ -380,15 +295,8 @@
       transition: all 0.2s ease;
     }
 
-    .sub-tab:hover {
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .sub-tab.active {
-      background: var(--navy-800);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-    }
+    .sub-tab:hover { background: rgba(255, 255, 255, 0.65); }
+    .sub-tab.active { background: var(--navy-800); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2); }
 
     /* Lock Banner */
     .lock-banner {
@@ -403,11 +311,7 @@
       border: 2px solid #f59e0b;
       margin-bottom: 16px;
     }
-
-    .lock-banner.unlocked {
-      background: #ecfdf5;
-      border-color: #10b981;
-    }
+    .lock-banner.unlocked { background: #ecfdf5; border-color: #10b981; }
 
     /* Board Frame */
     .board-frame {
@@ -436,19 +340,8 @@
       margin-bottom: 18px;
     }
 
-    .board-banner h1 {
-      font-size: clamp(20px, 3vw, 30px);
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-
-    .board-banner p {
-      font-size: 13.5px;
-      color: #ffedd5;
-      margin-top: 4px;
-      font-weight: 600;
-    }
+    .board-banner h1 { font-size: clamp(20px, 3vw, 30px); font-weight: 900; letter-spacing: 0.4px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+    .board-banner p { font-size: 13.5px; color: #ffedd5; margin-top: 4px; font-weight: 600; }
 
     .flag-duty-strip {
       background: #fff;
@@ -523,16 +416,8 @@
       transform: scale(1.03);
     }
 
-    .pair-btn.done-today {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      border-color: #a7f3d0;
-    }
-
-    .pair-btn.pending-today {
-      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-      border-color: #fecdd3;
-      animation: pulseWarn 2.6s infinite;
-    }
+    .pair-btn.done-today { background: linear-gradient(135deg, #059669 0%, #047857 100%); border-color: #a7f3d0; }
+    .pair-btn.pending-today { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); border-color: #fecdd3; animation: pulseWarn 2.6s infinite; }
 
     @keyframes pulseWarn {
       0%, 100% { box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25); }
@@ -552,21 +437,8 @@
       top: 90px;
     }
 
-    .cham-header {
-      text-align: center;
-      border-bottom: 2px dashed #cbd5e1;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .cham-title {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--navy-950);
-      text-decoration: underline;
-      text-underline-offset: 5px;
-    }
-
+    .cham-header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 14px; }
+    .cham-title { font-size: 24px; font-weight: 900; color: var(--navy-950); text-decoration: underline; text-underline-offset: 5px; }
     .cham-pair-pill {
       display: inline-block;
       margin-top: 8px;
@@ -590,10 +462,7 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .panel-card:hover {
-      border-color: #93c5fd;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-    }
+    .panel-card:hover { border-color: #93c5fd; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
 
     .panel-title {
       font-size: 18px;
@@ -626,32 +495,18 @@
 
     .crit-btn:hover { transform: translateY(-3px) scale(1.02); }
     .crit-minus { background: var(--rose-bg); border-color: #fecdd3; color: var(--rose-600); }
-    .crit-minus.selected-crit {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: #fff;
-      border-color: #fff;
-      box-shadow: var(--glow-red);
-    }
+    .crit-minus.selected-crit { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: #fff; box-shadow: var(--glow-red); }
     .crit-minus.selected-crit .crit-label-txt { color: #fff; }
 
     .crit-plus { background: var(--emerald-bg); border-color: #a7f3d0; color: var(--emerald-600); }
-    .crit-plus.selected-crit {
-      background: linear-gradient(135deg, #059669, #047857);
-      color: #fff;
-      border-color: #fff;
-      box-shadow: var(--glow-green);
-    }
+    .crit-plus.selected-crit { background: linear-gradient(135deg, #059669, #047857); color: #fff; border-color: #fff; box-shadow: var(--glow-green); }
     .crit-plus.selected-crit .crit-label-txt { color: #fff; }
 
     .crit-label-txt { font-size: 14.5px; font-weight: 800; color: var(--ink); }
     .crit-pts-txt { font-size: 16px; font-weight: 900; white-space: nowrap; }
 
     /* ==================== RANKING LIST (DANH SÁCH TOP 1 -> 23) ==================== */
-    .rank-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .rank-list { display: flex; flex-direction: column; gap: 10px; }
 
     .rank-row {
       display: flex;
@@ -666,38 +521,13 @@
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .rank-row:hover {
-      transform: translateX(4px);
-      border-color: var(--navy-600);
-      box-shadow: var(--glow-blue);
-    }
+    .rank-row:hover { transform: translateX(4px); border-color: var(--navy-600); box-shadow: var(--glow-blue); }
+    .rank-row.rank-top-1 { background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 45%, #ffffff 100%); border-color: #f59e0b; }
+    .rank-row.rank-top-2 { background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 45%, #ffffff 100%); border-color: #94a3b8; }
+    .rank-row.rank-top-3 { background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 45%, #ffffff 100%); border-color: #fb923c; }
+    .rank-row.rank-labor-penalized { background: linear-gradient(90deg, #fff1f2 0%, #ffe4e6 45%, #ffffff 100%); border-color: #f43f5e; }
 
-    .rank-row.rank-top-1 {
-      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 45%, #ffffff 100%);
-      border-color: #f59e0b;
-    }
-
-    .rank-row.rank-top-2 {
-      background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 45%, #ffffff 100%);
-      border-color: #94a3b8;
-    }
-
-    .rank-row.rank-top-3 {
-      background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 45%, #ffffff 100%);
-      border-color: #fb923c;
-    }
-
-    .rank-row.rank-labor-penalized {
-      background: linear-gradient(90deg, #fff1f2 0%, #ffe4e6 45%, #ffffff 100%);
-      border-color: #f43f5e;
-    }
-
-    .rank-row-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
+    .rank-row-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
 
     .rank-medal {
       width: 44px;
@@ -714,67 +544,17 @@
       flex-shrink: 0;
     }
 
-    .rank-top-1 .rank-medal {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      border-color: #fde68a;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
-    }
+    .rank-top-1 .rank-medal { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: #fde68a; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35); }
+    .rank-top-2 .rank-medal { background: linear-gradient(135deg, #64748b, #475569); color: #fff; border-color: #cbd5e1; }
+    .rank-top-3 .rank-medal { background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff; border-color: #fed7aa; }
+    .rank-labor-penalized .rank-medal { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: #fecdd3; }
 
-    .rank-top-2 .rank-medal {
-      background: linear-gradient(135deg, #64748b, #475569);
-      color: #fff;
-      border-color: #cbd5e1;
-    }
+    .rank-class-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .rank-class-title { font-size: 17px; font-weight: 900; color: var(--navy-950); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .rank-class-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    .rank-top-3 .rank-medal {
-      background: linear-gradient(135deg, #ea580c, #c2410c);
-      color: #fff;
-      border-color: #fed7aa;
-    }
-
-    .rank-labor-penalized .rank-medal {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: #fff;
-      border-color: #fecdd3;
-    }
-
-    .rank-class-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .rank-class-title {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--navy-950);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .rank-class-meta {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .rank-row-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    .rank-score-val {
-      font-size: 22px;
-      font-weight: 900;
-      text-align: right;
-    }
-
+    .rank-row-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .rank-score-val { font-size: 22px; font-weight: 900; text-align: right; }
     .rank-tap-hint {
       font-size: 12px;
       font-weight: 800;
@@ -786,50 +566,20 @@
       white-space: nowrap;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .pill-warn { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .pill-praise { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
     .pill-danger { background: #ffe4e6; color: #9f1239; border: 1px solid #f43f5e; }
     .pill-ok { background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
 
     .table-wrap { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
-      vertical-align: middle;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
     th { background: #f1f5f9; color: var(--navy-950); font-weight: 800; }
     tr:hover td { background: #f8fafc; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-    }
-
-    .grid-3-compact {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3-compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 
     .main-footer {
       background: linear-gradient(120deg, var(--navy-950), var(--navy-900));
@@ -840,15 +590,7 @@
       font-weight: 700;
     }
 
-    .footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
     .modal-backdrop {
       position: fixed;
@@ -957,6 +699,8 @@
         </div>
 
         <div class="header-actions">
+          <span id="cloudSyncBadge" class="sync-pill local-only" title="Trạng thái đồng bộ dữ liệu">● Chế độ máy cục bộ</span>
+          <button id="btnManualSyncNow" class="btn btn-ghost btn-sm" title="Tải dữ liệu mới nhất từ Google Sheets">🔄 Đồng bộ</button>
           <div class="week-badge">
             <span id="headerWeekLabelBadge" class="week-pill-highlight">Tuần 14</span>
             <span>Ngày:</span>
@@ -970,7 +714,7 @@
     </header>
 
     <main class="container">
-      <!-- ADMIN 3-VIEW BAR (GIAO DIỆN CHÍNH 1 LÀ TÌNH TRẠNG CHẤM & VI PHẠM TRONG NGÀY) -->
+      <!-- ADMIN 3-VIEW BAR -->
       <div id="adminNavBar" class="mode-bar hidden">
         <button class="mode-tab active" data-view="viewStatus">1. Tình trạng chấm & Vi phạm hôm nay</button>
         <button class="mode-tab" data-view="viewRank">2. Sắp hạng, Phạt lao động & Báo cáo tuần</button>
@@ -991,7 +735,10 @@
               <span class="pill pill-danger" id="countPendingToday">Chưa chấm hôm nay: 23/23</span>
               <span class="pill pill-ok" id="statusFlagDutyPill">Cờ đỏ: ....</span>
             </div>
-            <button id="btnResetDayNow" class="btn btn-amber btn-sm">Khôi phục trạng thái chưa chấm ngày này</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="btnOpenMergeJsonModal" class="btn btn-primary btn-sm">📥 Gộp file JSON từ các lớp</button>
+              <button id="btnResetDayNow" class="btn btn-amber btn-sm">Khôi phục trạng thái chưa chấm ngày này</button>
+            </div>
           </div>
 
           <div class="two-col-arena">
@@ -1006,6 +753,20 @@
                 <div id="statusDetailPill" style="margin-top:8px;"></div>
               </div>
               <div id="statusReminderCard" style="font-size:14px; line-height:1.65; color:var(--ink);"></div>
+
+              <!-- Admin chấm nhanh bổ sung ngay tại Tab 1 -->
+              <div style="margin-top:14px; padding-top:12px; border-top:2px dashed #cbd5e1;">
+                <div style="font-size:13.5px; font-weight:800; color:var(--navy-900); margin-bottom:8px;">
+                  Chấm nhanh bổ sung cho lớp <span id="statusQuickTargetLabel">12A5</span>:
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <select id="statusQuickStudent" class="form-control" style="min-height:40px; font-size:13.5px;"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <input id="statusQuickNote" type="text" class="form-control" style="min-height:40px; font-size:13.5px;" placeholder="Ghi chú nhanh..." />
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;" id="statusQuickCritBtns"></div>
+              </div>
             </div>
 
             <div class="col-stack">
@@ -1025,13 +786,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>Giờ ghi nhận</th>
-                  <th>Lớp vi phạm / được khen</th>
+                  <th>Giờ</th>
+                  <th>Lớp bị chấm</th>
                   <th>Học sinh</th>
                   <th>Nội dung vi phạm / khen</th>
                   <th>Điểm</th>
                   <th>Lớp chấm</th>
                   <th>Ghi chú</th>
+                  <th style="width:120px;">Sửa / Xóa</th>
                 </tr>
               </thead>
               <tbody id="dailyViolationsBody"></tbody>
@@ -1059,11 +821,15 @@
           <div id="rankingList" class="rank-list"></div>
         </div>
 
-        <!-- KHỐI PHẠT LAO ĐỘNG (LẤY X LỚP CUỐI BẢNG KÈM NỘI DUNG) -->
+        <!-- KHỐI PHẠT LAO ĐỘNG -->
         <div class="panel-card" style="border-color:#fda4af; background:linear-gradient(180deg, #fff1f2 0%, #ffffff 35%);">
           <div class="panel-title">
             <span id="laborPenaltyHeading" style="color:var(--rose-600);">🧹 Danh Sách Phạt Lao Động Tuần</span>
             <span id="laborPenaltyBadge" class="pill pill-danger">0 lớp bị phạt lao động</span>
+          </div>
+
+          <div id="laborStaleWarning" class="hidden" style="background:#fef3c7; border:1.5px solid #f59e0b; color:#92400e; padding:10px 14px; border-radius:12px; font-size:13px; font-weight:700; margin-bottom:12px;">
+            ⚠ Điểm số thi đua vừa thay đổi sau lần chốt danh sách phạt gần nhất. Hãy bấm <strong>"Lấy X lớp cuối bảng vào DS phạt"</strong> để cập nhật lại cho khớp thứ hạng!
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:14px; background:#fff; padding:14px; border-radius:14px; border:1.5px solid #fecdd3;">
@@ -1133,6 +899,7 @@
                   <th>Lỗi / Khen</th>
                   <th>Điểm</th>
                   <th>Ghi chú</th>
+                  <th style="width:120px;">Sửa / Xóa</th>
                 </tr>
               </thead>
               <tbody id="adminWeekLogsBody"></tbody>
@@ -1143,17 +910,17 @@
 
       <!-- ==================== GIAO DIỆN (3): CÀI ĐẶT ADMIN ==================== -->
       <section id="viewSettings" class="hidden">
-        <!-- Thanh điều hướng con trong Cài đặt Admin -->
         <div class="sub-tab-bar">
           <button type="button" class="sub-tab active" data-subview="subSetGeneral">⚙️ Khai báo Tuần & Ngưỡng</button>
           <button type="button" class="sub-tab" data-subview="subSetAssign">🔒 Cài đặt phân công tuần</button>
           <button type="button" class="sub-tab" data-subview="subSetCriteria">🔒 Cài đặt Lỗi (-) & Khen (+)</button>
           <button type="button" class="sub-tab" data-subview="subSetClasses">👥 Tài khoản & Thành viên 23 lớp</button>
+          <button type="button" class="sub-tab" data-subview="subSetCloud">☁️ Đồng bộ Google Sheets & Sao lưu</button>
         </div>
 
         <!-- SUB-VIEW 1: KHAI BÁO TUẦN & CÀI ĐẶT CHUNG -->
         <div id="subSetGeneral">
-          <div class="panel-card" style="max-width:720px;">
+          <div class="panel-card" style="max-width:740px;">
             <div class="panel-title"><span>Khai Báo Tuần Học, Lịch Cờ Đỏ, Điểm Nền & Ngưỡng</span></div>
             <form id="generalSettingsForm">
               <div class="grid-2" style="gap:12px;">
@@ -1193,7 +960,7 @@
           </div>
         </div>
 
-        <!-- SUB-VIEW 2: CÀI ĐẶT PHÂN CÔNG TUẦN (KHÓA CỨNG THEO TUẦN, MỞ KHÓA BẰNG MẬT KHẨU) -->
+        <!-- SUB-VIEW 2: CÀI ĐẶT PHÂN CÔNG TUẦN -->
         <div id="subSetAssign" class="hidden">
           <div id="assignLockBanner" class="lock-banner">
             <div>
@@ -1201,7 +968,7 @@
                 🔒 Phân công đang KHÓA CỨNG cho tuần hiện tại để tránh bấm nhầm làm loạn lịch chấm.
               </strong>
               <div style="font-size:13px; color:var(--muted); margin-top:3px;">
-                Muốn phân ngẫu nhiên lại hoặc đổi cặp lớp trong tuần này, vui lòng bấm nút mở khóa và nhập mật khẩu xác nhận.
+                Thuật toán phân ngẫu nhiên tự động <strong>cấm trùng cặp tuần trước</strong> và <strong>cấm chấm chéo 2 chiều (A ↔ B)</strong>.
               </div>
             </div>
             <button type="button" id="btnToggleAssignLock" class="btn btn-amber btn-sm">
@@ -1219,7 +986,7 @@
               <div class="flag-duty-text" id="flagDutyDisplayAssign">Lịch phân công cờ đỏ tuần: ....</div>
               <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
                 <button type="button" id="btnRandomAssignNoRepeat" class="btn btn-amber btn-sm" disabled>
-                  🎲 Phân công ngẫu nhiên (Không trùng lần trước)
+                  🎲 Phân công ngẫu nhiên (Không trùng & Không chéo 2 chiều)
                 </button>
                 <span class="pill pill-ok">23 lớp • 2 cột trái / phải</span>
               </div>
@@ -1268,7 +1035,7 @@
           </div>
         </div>
 
-        <!-- SUB-VIEW 3: CÀI ĐẶT LỖI (-) & KHEN (+) (KHÓA CỨNG GIỐNG PHÂN CÔNG TUẦN) -->
+        <!-- SUB-VIEW 3: CÀI ĐẶT LỖI (-) & KHEN (+) -->
         <div id="subSetCriteria" class="hidden">
           <div id="criteriaLockBanner" class="lock-banner">
             <div>
@@ -1348,6 +1115,39 @@
             </div>
           </div>
         </div>
+
+        <!-- SUB-VIEW 5: ĐỒNG BỘ GOOGLE SHEETS & SAO LƯU JSON -->
+        <div id="subSetCloud" class="hidden">
+          <div class="grid-2">
+            <div class="panel-card">
+              <div class="panel-title"><span>☁️ Kết Nối Đồng Bộ Google Sheets (Thời Gian Thực)</span></div>
+              <p style="font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:12px;">
+                Dán đường dẫn Web App của Google Apps Script (kết thúc bằng <code>/exec</code>) để toàn bộ 23 lớp chấm trên điện thoại sẽ tự động đẩy điểm về máy Admin.
+              </p>
+              <div class="form-group">
+                <label for="cloudApiUrlInput">URL Google Apps Script Web App</label>
+                <input id="cloudApiUrlInput" type="url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="btnSaveCloudUrl" class="btn btn-primary btn-sm">Lưu & Kết nối ngay</button>
+                <button type="button" id="btnPushFullCloud" class="btn btn-success btn-sm">⬆ Đẩy toàn bộ dữ liệu máy này lên Cloud</button>
+                <button type="button" id="btnPullFullCloud" class="btn btn-outline btn-sm">⬇ Kéo dữ liệu từ Cloud về máy</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title"><span>💾 Sao Lưu & Gộp Dữ Liệu Dự Phòng (.JSON)</span></div>
+              <p style="font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:12px;">
+                Dùng khi trường mất mạng Internet: các lớp xuất file <code>.json</code> gửi qua Zalo, Admin chọn nhiều file cùng lúc để gộp tự động (không trùng lặp).
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="btnExportFullBackupJson" class="btn btn-amber btn-sm">⬇ Xuất toàn bộ dữ liệu (.JSON)</button>
+                <button type="button" id="btnTriggerMergeJson" class="btn btn-primary btn-sm">📥 Chọn file JSON từ các lớp để gộp</button>
+                <input id="mergeJsonFileInput" type="file" accept=".json,application/json" multiple class="hidden" />
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== USER (CLASS ACCOUNT) VIEW ==================== -->
@@ -1360,13 +1160,26 @@
 
           <div class="flag-duty-strip">
             <div class="flag-duty-text" id="flagDutyDisplayUser">Lịch phân công cờ đỏ tuần: ....</div>
-            <div id="userTargetScorePill" class="pill pill-ok">Điểm lớp được chấm: 100đ</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <div id="userTargetScorePill" class="pill pill-ok">Điểm lớp được chấm: 100đ</div>
+              <button type="button" id="btnUserExportDailyJson" class="btn btn-outline btn-sm">📤 Xuất file chấm gửi Zalo</button>
+            </div>
           </div>
 
           <div class="grid-2" style="align-items:start;">
             <div class="panel-card" style="margin-bottom:0;">
               <div class="panel-title">
                 <span>1. Chọn học sinh lớp <span id="userTargetClassCode" style="color:var(--navy-600);">12A5</span></span>
+              </div>
+
+              <!-- Nút xác nhận lớp trực bình thường (0 vi phạm) để không bị báo đỏ "Chưa chấm" -->
+              <div style="background:#ecfdf5; border:1.5px solid #10b981; border-radius:14px; padding:12px; margin-bottom:14px;">
+                <div style="font-size:13px; color:#065f46; font-weight:700; margin-bottom:8px;">
+                  Nếu hôm nay lớp <span id="userNormalCheckClassLabel">12A5</span> không có vi phạm và không có điểm cộng:
+                </div>
+                <button type="button" id="btnConfirmNormalDay" class="btn btn-success" style="width:100%; min-height:44px;">
+                  ✓ Xác nhận lớp trực bình thường hôm nay (0 vi phạm)
+                </button>
               </div>
 
               <div class="form-group">
@@ -1449,9 +1262,9 @@
     </div>
   </div>
 
-  <!-- MODAL: SỬA THÔNG TIN LỚP & THÀNH VIÊN LỚP -->
+  <!-- MODAL: SỬA THÔNG TIN LỚP & THÀNH VIÊN LỚP (CÓ NHẬP HÀNG LOẠT TỪ EXCEL) -->
   <div id="classMembersModal" class="modal-backdrop hidden">
-    <div class="panel-card" style="width:100%; max-width:860px; max-height:92vh; overflow-y:auto; margin:0;">
+    <div class="panel-card" style="width:100%; max-width:900px; max-height:92vh; overflow-y:auto; margin:0;">
       <div class="panel-title">
         <span id="classMembersModalTitle">Sửa Thông Tin Lớp & Thành Viên</span>
         <button type="button" id="btnCloseClassMembersModal" class="btn btn-outline btn-sm">Đóng</button>
@@ -1480,9 +1293,24 @@
         </div>
       </div>
 
+      <!-- Khung dán nhanh danh sách từ Excel -->
+      <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-radius:14px; padding:14px; margin-bottom:16px;">
+        <div style="font-size:14.5px; font-weight:800; color:#92400e; margin-bottom:6px;">
+          2. Nhập nhanh hàng loạt học sinh từ Excel (Copy & Paste)
+        </div>
+        <p style="font-size:12.5px; color:#78350f; margin-bottom:8px;">
+          Copy danh sách từ Excel (mỗi dòng 1 học sinh; có thể chỉ có cột <strong>Họ và tên</strong> hoặc nhiều cột cách nhau bằng Tab: <code>Họ tên [Tab] Mã HS [Tab] Ngày sinh [Tab] Giới tính [Tab] Địa chỉ</code>) rồi dán vào ô dưới:
+        </p>
+        <textarea id="bulkStudentsTextarea" rows="3" class="form-control" style="min-height:76px; font-size:13.5px;" placeholder="Ví dụ:&#10;Nguyễn Văn An&#10;Trần Thị Bình&#10;Lê Hoàng Nam"></textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" id="btnBulkAppendStudents" class="btn btn-amber btn-sm">+ Thêm nối tiếp vào lớp</button>
+          <button type="button" id="btnBulkReplaceStudents" class="btn btn-danger btn-sm">Thay thế toàn bộ DS cũ</button>
+        </div>
+      </div>
+
       <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:14px; padding:14px; margin-bottom:16px;">
         <div style="font-size:14.5px; font-weight:800; color:var(--navy-900); margin-bottom:10px;" id="memberFormHeading">
-          2. Thêm thành viên (học sinh) mới vào lớp
+          3. Thêm / Sửa từng thành viên (học sinh)
         </div>
         <input type="hidden" id="editingStudentIndex" value="-1" />
         <div class="grid-3-compact">
@@ -1640,6 +1468,8 @@
       storageKey: "thpt_chodon_thidua_v2",
       schoolName: "TRƯỜNG THPT CHỢ ĐỒN",
       unlockPassword: "hoianhtiep",
+      // Dán URL Web App của Google Apps Script (/exec) vào đây nếu muốn tự động kết nối sẵn cho mọi máy:
+      defaultCloudApiUrl: "",
       defaultAdmin: {
         username: "admin",
         password: "admin123",
@@ -1698,10 +1528,11 @@
     };
 
     /* =========================================================================
-       LOGIC HỆ THỐNG
+       LOGIC HỆ THỐNG & ĐỒNG BỘ GOOGLE SHEETS
        ========================================================================= */
     const DEFAULT_23_CLASSES = APP_DATA.classOrder;
     const STORAGE_KEY = APP_DATA.storageKey;
+    const CLOUD_URL_STORAGE_KEY = "thpt_chodon_cloud_url_v1";
 
     function getDateKey(dateObjOrStr) {
       const d = dateObjOrStr ? new Date(dateObjOrStr + (String(dateObjOrStr).length === 10 ? "T00:00:00" : "")) : new Date();
@@ -1800,7 +1631,9 @@
         weekScores,
         logs: [],
         dayResetMarks: {},
-        prevAssignments: {}
+        prevAssignments: {},
+        lastScoreChangedAt: 0,
+        lastLaborAppliedAt: 0
       };
     }
 
@@ -1814,10 +1647,29 @@
     let selectedUserCritId = state.criteria[0] ? state.criteria[0].id : null;
     let rankSortedFlag = true;
     let editingClassCode = null;
+    let cloudPollTimer = null;
 
     let assignUnlocked = false;
     let criteriaUnlocked = false;
     let pendingUnlockTarget = null;
+
+    function getCloudApiUrl() {
+      const saved = localStorage.getItem(CLOUD_URL_STORAGE_KEY);
+      if (saved && saved.trim()) return saved.trim();
+      const paramUrl = new URLSearchParams(window.location.search).get("api");
+      if (paramUrl && paramUrl.trim()) {
+        localStorage.setItem(CLOUD_URL_STORAGE_KEY, paramUrl.trim());
+        return paramUrl.trim();
+      }
+      return (APP_DATA.defaultCloudApiUrl || "").trim();
+    }
+
+    function updateCloudBadgeUI(statusText, isOnline) {
+      const badge = document.getElementById("cloudSyncBadge");
+      if (!badge) return;
+      badge.textContent = statusText;
+      badge.classList.toggle("local-only", !isOnline);
+    }
 
     function loadState() {
       try {
@@ -1853,7 +1705,76 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2800);
+      setTimeout(() => el.classList.remove("show"), 2900);
+    }
+
+    // ==================== ĐỒNG BỘ GOOGLE SHEETS API ====================
+    async function pullFromCloud(silent = false) {
+      const url = getCloudApiUrl();
+      if (!url) {
+        updateCloudBadgeUI("● Chế độ máy cục bộ", false);
+        return false;
+      }
+      try {
+        if (!silent) updateCloudBadgeUI("↻ Đang đồng bộ...", true);
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+        const data = await res.json();
+        if (data && !data.empty && Array.isArray(data.classes) && data.classes.length === 23) {
+          state = data;
+          if (!state.prevAssignments) state.prevAssignments = {};
+          if (!state.weekMeta) state.weekMeta = {};
+          if (!state.weeklyAssignments) state.weeklyAssignments = {};
+          if (!state.laborConfig) state.laborConfig = { count: 3, defaultNote: "", byWeek: {} };
+          if (!state.laborConfig.byWeek) state.laborConfig.byWeek = {};
+          recalculateWeekScores(activeMonday);
+          saveState(state);
+          updateCloudBadgeUI("● Đã đồng bộ Cloud", true);
+          if (currentUser) renderActiveWorkspace();
+          if (!silent) showToast("Đã tải dữ liệu mới nhất từ Google Sheets!");
+          return true;
+        } else {
+          updateCloudBadgeUI("● Cloud trống (Chờ đẩy)", true);
+          if (!silent) showToast("Google Sheets chưa có dữ liệu. Hãy bấm 'Đẩy toàn bộ dữ liệu lên Cloud'.");
+          return false;
+        }
+      } catch (err) {
+        updateCloudBadgeUI("● Lỗi kết nối Cloud", false);
+        if (!silent) showToast("Không kết nối được Google Sheets, đang dùng dữ liệu cục bộ.");
+        return false;
+      }
+    }
+
+    async function pushCloudAction(payload, silent = true) {
+      const url = getCloudApiUrl();
+      if (!url) return;
+      try {
+        if (!silent) updateCloudBadgeUI("↻ Đang gửi lên Cloud...", true);
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        updateCloudBadgeUI("● Đã đồng bộ Cloud", true);
+        if (!silent) showToast("Đã đồng bộ dữ liệu lên Google Sheets thành công!");
+      } catch (err) {
+        updateCloudBadgeUI("● Chưa gửi được Cloud", false);
+        if (!silent) showToast("Lỗi gửi dữ liệu lên Cloud, dữ liệu vẫn đã lưu trên máy này.");
+      }
+    }
+
+    function startCloudAutoPolling() {
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      const url = getCloudApiUrl();
+      if (!url) {
+        updateCloudBadgeUI("● Chế độ máy cục bộ", false);
+        return;
+      }
+      pullFromCloud(true);
+      cloudPollTimer = setInterval(() => {
+        if (currentUser && document.visibilityState === "visible") {
+          pullFromCloud(true);
+        }
+      }, 15000);
     }
 
     function getWeekMeta(mondayKey = activeMonday) {
@@ -1957,10 +1878,15 @@
     }
 
     // ==================== LOGIN & LOGOUT ====================
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const u = document.getElementById("loginUser").value.trim();
       const p = document.getElementById("loginPass").value;
+
+      if (getCloudApiUrl()) {
+        await pullFromCloud(true);
+      }
+
       const acc = state.accounts.find(a => a.username.toLowerCase() === u.toLowerCase() && a.password === p);
       if (!acc) {
         showToast("Sai tên đăng nhập hoặc mật khẩu!");
@@ -1971,6 +1897,8 @@
       assignUnlocked = false;
       criteriaUnlocked = false;
       syncTimeAndMidnightReset();
+      startCloudAutoPolling();
+
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("appWrap").style.display = "flex";
       document.getElementById("loginPass").value = "";
@@ -1996,8 +1924,17 @@
       currentUser = null;
       assignUnlocked = false;
       criteriaUnlocked = false;
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
       document.getElementById("appWrap").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
+    });
+
+    document.getElementById("btnManualSyncNow").addEventListener("click", () => {
+      if (!getCloudApiUrl()) {
+        showToast("Chưa cấu hình link Google Sheets. Vào Cài đặt Admin → Đồng bộ Cloud.");
+        return;
+      }
+      pullFromCloud(false);
     });
 
     document.getElementById("activeDateInput").addEventListener("change", (e) => {
@@ -2029,7 +1966,7 @@
       document.querySelectorAll(".sub-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.subview === subId);
       });
-      ["subSetGeneral", "subSetAssign", "subSetCriteria", "subSetClasses"].forEach(id => {
+      ["subSetGeneral", "subSetAssign", "subSetCriteria", "subSetClasses", "subSetCloud"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== subId);
       });
     }
@@ -2161,11 +2098,13 @@
 
       const focusLeft = getClassObj(selectedStatusLeft);
       const focusTarget = getAssignedTargetForClass(focusLeft.code);
+      const targetObj = getClassObj(focusTarget);
       const focusAcc = getAccountObj(focusLeft.code);
       const isFocusDone = hasScoredToday(focusLeft.code, activeDate);
       const todayEntries = state.logs.filter(l => l.scorerClass === focusLeft.code && l.dateKey === activeDate);
 
       document.getElementById("statusSelectedLeft").textContent = focusLeft.code;
+      document.getElementById("statusQuickTargetLabel").textContent = focusTarget;
       document.getElementById("statusDetailPill").innerHTML = isFocusDone
         ? `<span class="pill pill-praise">✓ Đã chấm ngày ${formatVNDate(activeDate)} (${todayEntries.length} lượt)</span>`
         : `<span class="pill pill-danger">! Chưa chấm ngày ${formatVNDate(activeDate)} — Cần nhắc</span>`;
@@ -2175,11 +2114,43 @@
         <p><strong>Lớp đi chấm:</strong> ${focusLeft.code} → <strong>Lớp được chấm:</strong> ${focusTarget}</p>
         <p><strong>Người phụ trách TK:</strong> ${focusAcc && focusAcc.holderName ? escapeHtml(focusAcc.holderName) : escapeHtml(focusLeft.holderName)}</p>
         <p><strong>Số điện thoại nhắc:</strong> ${focusAcc && focusAcc.phone ? escapeHtml(focusAcc.phone) : (escapeHtml(focusLeft.phone) || "Chưa nhập SĐT")}</p>
-        <p style="margin-top:8px; font-size:12.5px; color:var(--muted);">
-          Phân công cặp lớp được khóa cứng theo <strong>${getWeekMeta().label}</strong>. Nếu cần điều chỉnh, vào <strong>3. Cài đặt Admin</strong>.
-        </p>
       `;
 
+      // Nạp danh sách HS & nút chấm nhanh cho Admin ngay tại Tab 1
+      const qStuSel = document.getElementById("statusQuickStudent");
+      qStuSel.innerHTML = `<option value="">-- Tập thể lớp ${focusTarget} (${targetObj.students.length} HS) --</option>`;
+      targetObj.students.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.ho_ten;
+        opt.textContent = `${s.stt}. ${s.ho_ten}`;
+        qStuSel.appendChild(opt);
+      });
+
+      const qCritWrap = document.getElementById("statusQuickCritBtns");
+      qCritWrap.innerHTML = "";
+      state.criteria.forEach(crit => {
+        const isMinus = crit.type === "minus";
+        const delta = isMinus ? -Math.abs(crit.points) : Math.abs(crit.points);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `btn btn-xs ${isMinus ? "btn-danger" : "btn-success"}`;
+        b.textContent = `${crit.name} (${delta > 0 ? "+" + delta : delta}đ)`;
+        b.addEventListener("click", () => {
+          const stu = document.getElementById("statusQuickStudent").value || "Tập thể lớp";
+          const note = document.getElementById("statusQuickNote").value.trim();
+          recordScoreEntry({
+            scorerClass: focusLeft.code,
+            targetClass: focusTarget,
+            studentName: stu,
+            crit,
+            note
+          });
+          document.getElementById("statusQuickNote").value = "";
+        });
+        qCritWrap.appendChild(b);
+      });
+
+      // Render bảng các vi phạm / ghi nhận điểm trong ngày activeDate (kèm nút Sửa / Xóa cho Admin)
       const dayLogs = state.logs.filter(l => l.dateKey === activeDate);
       const minusDayLogs = dayLogs.filter(l => l.delta < 0);
       document.getElementById("dailyViolationsTitle").textContent =
@@ -2190,18 +2161,23 @@
       const dBody = document.getElementById("dailyViolationsBody");
       dBody.innerHTML = "";
       if (!dayLogs.length) {
-        dBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Chưa có vi phạm hay lượt chấm điểm nào trong ngày ${formatVNDate(activeDate)}.</td></tr>`;
+        dBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Chưa có vi phạm hay lượt chấm điểm nào trong ngày ${formatVNDate(activeDate)}.</td></tr>`;
       } else {
         dayLogs.forEach(l => {
+          const pillCls = l.delta > 0 ? "pill-praise" : (l.delta < 0 ? "pill-danger" : "pill-ok");
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td><strong>${escapeHtml(l.timeStr || "")}</strong></td>
             <td><strong>${escapeHtml(l.targetClass)}</strong></td>
             <td>${escapeHtml(l.studentName)}</td>
             <td>${escapeHtml(l.criteriaName)}</td>
-            <td><span class="pill ${l.delta >= 0 ? "pill-praise" : "pill-danger"}">${l.delta > 0 ? "+" + l.delta : l.delta}đ</span></td>
+            <td><span class="pill ${pillCls}">${l.delta > 0 ? "+" + l.delta : l.delta}đ</span></td>
             <td><strong>${escapeHtml(l.scorerClass)}</strong></td>
             <td>${escapeHtml(l.note || "")}</td>
+            <td style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="openEditLog('${l.id}')">Sửa</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="adminDeleteLog('${l.id}')">Xóa</button>
+            </td>
           `;
           dBody.appendChild(tr);
         });
@@ -2211,9 +2187,23 @@
     document.getElementById("btnResetDayNow").addEventListener("click", () => {
       state.dayResetMarks[activeDate] = Date.now();
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderAdminStatusView();
       showToast(`Đã khôi phục trạng thái chưa chấm cho ngày ${formatVNDate(activeDate)}`);
     });
+
+    window.adminDeleteLog = function(logId) {
+      const idx = state.logs.findIndex(l => l.id === logId);
+      if (idx < 0) return;
+      const removed = state.logs[idx];
+      state.logs.splice(idx, 1);
+      state.lastScoreChangedAt = Date.now();
+      recalculateWeekScores(removed.weekMonday || activeMonday);
+      saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
+      renderActiveWorkspace();
+      showToast(`Đã xóa bản ghi của lớp ${removed.targetClass} và tính lại điểm!`);
+    };
 
     // ==================== GIAO DIỆN (2): SẮP HẠNG, PHẠT LAO ĐỘNG & BÁO CÁO TUẦN ====================
     function getSortedRankingRows() {
@@ -2266,12 +2256,13 @@
         tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Lớp ${rowObj.code} chưa có lượt cộng/trừ điểm nào trong ${weekTitle}.</td></tr>`;
       } else {
         rowObj.logs.forEach(l => {
+          const pillCls = l.delta > 0 ? "pill-praise" : (l.delta < 0 ? "pill-danger" : "pill-ok");
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${formatVNDate(l.dateKey)} ${l.timeStr || ""}</td>
             <td><strong>${escapeHtml(l.studentName)}</strong></td>
             <td>${escapeHtml(l.criteriaName)} ${l.note ? `<div style="font-size:12px; color:var(--muted);">Ghi chú: ${escapeHtml(l.note)}</div>` : ""}</td>
-            <td><span class="pill ${l.delta >= 0 ? "pill-praise" : "pill-danger"}">${l.delta > 0 ? "+" + l.delta : l.delta}đ</span></td>
+            <td><span class="pill ${pillCls}">${l.delta > 0 ? "+" + l.delta : l.delta}đ</span></td>
             <td><strong>${escapeHtml(l.scorerClass)}</strong></td>
           `;
           tbody.appendChild(tr);
@@ -2308,6 +2299,14 @@
       const rows = getSortedRankingRows();
       const laborList = getWeekLaborPenalties(activeMonday);
       const laborClassSet = new Set(laborList.map(item => item.code));
+
+      // Cảnh báo nếu điểm thay đổi sau khi đã chốt DS phạt lao động
+      const staleWarnEl = document.getElementById("laborStaleWarning");
+      if (laborList.length > 0 && (state.lastScoreChangedAt || 0) > (state.lastLaborAppliedAt || 0)) {
+        staleWarnEl.classList.remove("hidden");
+      } else {
+        staleWarnEl.classList.add("hidden");
+      }
 
       const listEl = document.getElementById("rankingList");
       listEl.innerHTML = "";
@@ -2429,9 +2428,10 @@
       wBody.innerHTML = "";
       const weekLogs = state.logs.filter(l => l.weekMonday === activeMonday);
       if (!weekLogs.length) {
-        wBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Chưa có lượt cộng/trừ điểm nào trong ${weekTitle}.</td></tr>`;
+        wBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Chưa có lượt cộng/trừ điểm nào trong ${weekTitle}.</td></tr>`;
       } else {
         weekLogs.forEach(l => {
+          const pillCls = l.delta > 0 ? "pill-praise" : (l.delta < 0 ? "pill-danger" : "pill-ok");
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${formatVNDate(l.dateKey)} ${l.timeStr || ""}</td>
@@ -2439,8 +2439,12 @@
             <td><strong>${l.targetClass}</strong></td>
             <td>${escapeHtml(l.studentName)}</td>
             <td>${escapeHtml(l.criteriaName)}</td>
-            <td><span class="pill ${l.delta >= 0 ? "pill-praise" : "pill-danger"}">${l.delta > 0 ? "+" + l.delta : l.delta}đ</span></td>
+            <td><span class="pill ${pillCls}">${l.delta > 0 ? "+" + l.delta : l.delta}đ</span></td>
             <td>${escapeHtml(l.note || "")}</td>
+            <td style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="openEditLog('${l.id}')">Sửa</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="adminDeleteLog('${l.id}')">Xóa</button>
+            </td>
           `;
           wBody.appendChild(tr);
         });
@@ -2464,8 +2468,10 @@
         score: r.score,
         content: defaultNote
       }));
+      state.lastLaborAppliedAt = Date.now();
 
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderAdminRankView();
       showToast(`Đã lấy ${bottomSlice.length} lớp cuối bảng vào danh sách phạt lao động ${getFullWeekTitle()}!`);
     });
@@ -2478,6 +2484,7 @@
       });
       state.laborConfig.defaultNote = document.getElementById("laborDefaultNoteInput").value.trim();
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderAdminRankView();
       showToast("Đã lưu nội dung phạt lao động cho từng lớp!");
     });
@@ -2575,7 +2582,8 @@
 
         ctx.fillStyle = "#475569";
         ctx.font = "600 15.5px Arial, sans-serif";
-        ctx.fillText(`GVCN: ${r.gvcn}  |  Cộng: +${r.plusSum}đ  |  Trừ: ${r.minusSum}đ`, 250, y + 29);
+        const gvcnShort = String(r.gvcn || "").slice(0, 22);
+        ctx.fillText(`GVCN: ${gvcnShort}  |  Cộng: +${r.plusSum}đ  |  Trừ: ${r.minusSum}đ`, 245, y + 29);
 
         let statusTxt = "Đạt";
         let statusColor = "#0369a1";
@@ -2674,7 +2682,9 @@
       state.weekScores[activeMonday] = {};
       DEFAULT_23_CLASSES.forEach(c => { state.weekScores[activeMonday][c] = base; });
       state.logs = state.logs.filter(l => l.weekMonday !== activeMonday);
+      state.lastScoreChangedAt = Date.now();
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
       showToast(`Đã khởi tạo ${base} điểm cho toàn bộ 23 lớp (${getFullWeekTitle()})`);
     });
@@ -2691,6 +2701,7 @@
       document.getElementById("setWarnThreshold").value = state.warnThreshold || 90;
       document.getElementById("setPraiseThreshold").value = state.praiseThreshold || 105;
       document.getElementById("setViolatorWarnCount").value = state.violatorWarnCount || 2;
+      document.getElementById("cloudApiUrlInput").value = getCloudApiUrl();
 
       const assignBanner = document.getElementById("assignLockBanner");
       const assignStatusTxt = document.getElementById("assignLockStatusText");
@@ -2862,9 +2873,13 @@
       });
     }
 
+    // Thuật toán phân công ngẫu nhiên:
+    // 1) Không tự chấm (right !== left)
+    // 2) Không trùng cặp liền trước (forbiddenMap[left] !== right)
+    // 3) Không chấm chéo đối xứng 2 chiều (nếu A -> B thì cấm B -> A)
     function generateConstrainedDerangement(codes, forbiddenMap) {
       const n = codes.length;
-      for (let attempt = 0; attempt < 400; attempt++) {
+      for (let attempt = 0; attempt < 800; attempt++) {
         const pool = codes.slice();
         for (let i = n - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -2872,6 +2887,7 @@
           pool[i] = pool[j];
           pool[j] = tmp;
         }
+        const pairMap = {};
         let valid = true;
         for (let i = 0; i < n; i++) {
           const left = codes[i];
@@ -2880,12 +2896,19 @@
             valid = false;
             break;
           }
+          pairMap[left] = right;
         }
         if (valid) {
-          const res = {};
-          for (let i = 0; i < n; i++) res[codes[i]] = pool[i];
-          return res;
+          for (let i = 0; i < n; i++) {
+            const a = codes[i];
+            const b = pairMap[a];
+            if (pairMap[b] === a) {
+              valid = false;
+              break;
+            }
+          }
         }
+        if (valid) return pairMap;
       }
 
       const order = codes.slice().sort(() => Math.random() - 0.5);
@@ -2896,12 +2919,13 @@
         if (idx === order.length) return true;
         const left = order[idx];
         const candidates = codes
-          .filter(c => c !== left && forbiddenMap[left] !== c && !used.has(c))
+          .filter(c => c !== left && forbiddenMap[left] !== c && !used.has(c) && result[c] !== left)
           .sort(() => Math.random() - 0.5);
         for (const cand of candidates) {
           used.add(cand);
           result[left] = cand;
           if (backtrack(idx + 1)) return true;
+          delete result[left];
           used.delete(cand);
         }
         return false;
@@ -2930,8 +2954,9 @@
       });
 
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
-      showToast(`Đã phân công ngẫu nhiên cho ${getFullWeekTitle()} — Không trùng cặp nào của lần trước!`);
+      showToast(`Đã phân công ngẫu nhiên cho ${getFullWeekTitle()} — Không trùng lần trước & Không chéo 2 chiều!`);
     });
 
     document.getElementById("btnSaveAssign").addEventListener("click", () => {
@@ -2945,6 +2970,7 @@
       weekMap[leftObj.code] = nextTarget;
       leftObj.assignedTarget = nextTarget;
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
       showToast(`Đã cập nhật cho ${getFullWeekTitle()}: ${leftObj.code} chấm lớp ${nextTarget}`);
     });
@@ -2970,6 +2996,7 @@
 
       recalculateWeekScores(activeMonday);
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
       showToast(`Đã lưu khai báo ${weekLabel} (Bắt đầu từ ${formatVNDate(rawStart)})!`);
     });
@@ -2990,6 +3017,7 @@
       if (!selectedUserCritId) selectedUserCritId = newItem.id;
       document.getElementById("critName").value = "";
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
       showToast("Đã thêm tiêu chí lỗi/khen mới!");
     });
@@ -3001,6 +3029,7 @@
       }
       state.criteria = state.criteria.filter(c => c.id !== id);
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
       showToast("Đã xóa tiêu chí!");
     };
@@ -3029,15 +3058,29 @@
 
     function recordScoreEntry({ scorerClass, targetClass, studentName, crit, note }) {
       syncTimeAndMidnightReset();
-      const delta = crit.type === "minus" ? -Math.abs(crit.points) : Math.abs(crit.points);
+      const delta = crit.type === "minus" ? -Math.abs(crit.points) : (crit.type === "plus" ? Math.abs(crit.points) : 0);
+
+      // Chống bấm nhầm trùng lặp trong 3 phút
+      const nowMs = Date.now();
+      const isDuplicate = state.logs.some(
+        l => l.dateKey === activeDate &&
+             l.targetClass === targetClass &&
+             l.studentName === (studentName || "Chưa chọn HS") &&
+             l.criteriaName === crit.name &&
+             Math.abs(nowMs - (l.timestamp || 0)) < 180000
+      );
+      if (isDuplicate && !confirm(`Cảnh báo: Bạn vừa ghi nhận "${crit.name}" cho "${studentName}" lớp ${targetClass} cách đây ít phút. Bạn có chắc muốn ghi thêm lần nữa không?`)) {
+        return;
+      }
+
       const nowTime = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
       const entry = {
-        id: "entry_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        id: "entry_" + nowMs + "_" + Math.random().toString(36).slice(2, 6),
         dateKey: activeDate,
         weekMonday: activeMonday,
         weekLabel: getWeekMeta(activeMonday).label,
         timeStr: nowTime,
-        timestamp: Date.now(),
+        timestamp: nowMs,
         scorerClass,
         targetClass,
         studentName: studentName || "Chưa chọn HS",
@@ -3049,13 +3092,109 @@
         history: [`Tạo lúc ${nowTime} ngày ${formatVNDate(activeDate)} (${delta > 0 ? "+" + delta : delta}đ)`]
       };
       state.logs.unshift(entry);
+      if (delta !== 0) state.lastScoreChangedAt = nowMs;
       recalculateWeekScores(activeMonday);
       saveState();
+      pushCloudAction({ action: "ADD_LOG", entry }, true);
       renderActiveWorkspace();
-      showToast(`Đã ghi nhận ${delta > 0 ? "+" + delta : delta}đ cho lớp ${targetClass} (${entry.studentName})`);
+      showToast(delta === 0
+        ? `Đã xác nhận lớp ${targetClass} trực bình thường hôm nay (0 vi phạm)!`
+        : `Đã ghi nhận ${delta > 0 ? "+" + delta : delta}đ cho lớp ${targetClass} (${entry.studentName})`);
     }
 
-    // ==================== MODAL QUẢN LÝ THÀNH VIÊN LỚP & GVCN ====================
+    // ==================== CLOUD & JSON MERGE HANDLERS ====================
+    document.getElementById("btnSaveCloudUrl").addEventListener("click", () => {
+      const url = document.getElementById("cloudApiUrlInput").value.trim();
+      localStorage.setItem(CLOUD_URL_STORAGE_KEY, url);
+      startCloudAutoPolling();
+      showToast(url ? "Đã lưu đường dẫn Google Sheets và bắt đầu đồng bộ!" : "Đã tắt đồng bộ Cloud, chuyển về chế độ cục bộ.");
+    });
+
+    document.getElementById("btnPushFullCloud").addEventListener("click", () => {
+      if (!getCloudApiUrl()) {
+        showToast("Vui lòng nhập URL Google Apps Script Web App trước!");
+        return;
+      }
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, false);
+    });
+
+    document.getElementById("btnPullFullCloud").addEventListener("click", () => {
+      if (!getCloudApiUrl()) {
+        showToast("Vui lòng nhập URL Google Apps Script Web App trước!");
+        return;
+      }
+      pullFromCloud(false);
+    });
+
+    function downloadJsonObject(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btnExportFullBackupJson").addEventListener("click", () => {
+      downloadJsonObject(state, `SaoLuu_ThiDua_THPTChoDon_${activeDate}.json`);
+      showToast("Đã xuất toàn bộ dữ liệu sao lưu (.JSON)!");
+    });
+
+    document.getElementById("btnUserExportDailyJson").addEventListener("click", () => {
+      const myClass = getClassObj(currentUser.username.toUpperCase());
+      const myLogs = state.logs.filter(l => l.scorerClass === myClass.code && l.weekMonday === activeMonday);
+      downloadJsonObject({
+        type: "CLASS_LOGS_EXPORT",
+        scorerClass: myClass.code,
+        weekMonday: activeMonday,
+        logs: myLogs
+      }, `ChamDiem_${myClass.code}_${activeDate}.json`);
+      showToast(`Đã xuất file chấm điểm của lớp ${myClass.code} để gửi Zalo cho Admin!`);
+    });
+
+    document.getElementById("btnOpenMergeJsonModal").addEventListener("click", () => {
+      document.getElementById("mergeJsonFileInput").click();
+    });
+
+    document.getElementById("btnTriggerMergeJson").addEventListener("click", () => {
+      document.getElementById("mergeJsonFileInput").click();
+    });
+
+    document.getElementById("mergeJsonFileInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let addedCount = 0;
+      const existingIds = new Set(state.logs.map(l => l.id));
+
+      for (const f of files) {
+        try {
+          const text = await f.text();
+          const parsed = JSON.parse(text);
+          const incomingLogs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          incomingLogs.forEach(item => {
+            if (item && item.id && !existingIds.has(item.id)) {
+              existingIds.add(item.id);
+              state.logs.push(item);
+              addedCount++;
+            }
+          });
+        } catch (err) {}
+      }
+
+      state.logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      if (addedCount > 0) state.lastScoreChangedAt = Date.now();
+      recalculateWeekScores(activeMonday);
+      saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
+      e.target.value = "";
+      renderActiveWorkspace();
+      showToast(`Đã gộp thành công ${addedCount} lượt chấm mới từ ${files.length} file JSON!`);
+    });
+
+    // ==================== MODAL QUẢN LÝ THÀNH VIÊN LỚP, GVCN & DÁN TỪ EXCEL ====================
     window.openClassMembersModal = function(classCode) {
       editingClassCode = classCode.toUpperCase();
       const cls = getClassObj(editingClassCode);
@@ -3066,15 +3205,78 @@
       document.getElementById("modalHolderInput").value = (acc && acc.holderName) || cls.holderName || "";
       document.getElementById("modalPhoneInput").value = (acc && acc.phone) || cls.phone || "";
       document.getElementById("modalMemberSearch").value = "";
+      document.getElementById("bulkStudentsTextarea").value = "";
 
       resetMemberForm();
       renderClassMembersTable();
       document.getElementById("classMembersModal").classList.remove("hidden");
     };
 
+    function parseBulkExcelStudents(rawText, startStt) {
+      const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      return lines.map((line, i) => {
+        const cols = line.split("\t").map(c => c.trim());
+        // Nếu người dùng copy cả cột STT ở đầu (số nguyên) thì tự nhận diện
+        let offset = 0;
+        if (cols.length > 1 && /^\d+$/.test(cols[0]) && cols[0].length <= 2) {
+          offset = 1;
+        }
+        const hoTen = cols[offset] || "";
+        const maHs = cols[offset + 1] || "";
+        const ngaySinh = cols[offset + 2] || "";
+        const gioiTinh = (cols[offset + 3] || "").toLowerCase().includes("nữ") ? "Nữ" : "Nam";
+        const diaChi = cols[offset + 4] || "";
+        return {
+          stt: startStt + i,
+          ma_hs: maHs,
+          ho_ten: hoTen,
+          ngay_sinh: ngaySinh,
+          gioi_tinh: gioiTinh,
+          dia_chi: diaChi
+        };
+      }).filter(s => s.ho_ten);
+    }
+
+    document.getElementById("btnBulkAppendStudents").addEventListener("click", () => {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const raw = document.getElementById("bulkStudentsTextarea").value;
+      const newStudents = parseBulkExcelStudents(raw, cls.students.length + 1);
+      if (!newStudents.length) {
+        showToast("Vui lòng dán danh sách học sinh vào ô trước!");
+        return;
+      }
+      cls.students.push(...newStudents);
+      document.getElementById("bulkStudentsTextarea").value = "";
+      saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
+      renderClassMembersTable();
+      renderActiveWorkspace();
+      showToast(`Đã thêm nối tiếp ${newStudents.length} học sinh vào lớp ${cls.code}!`);
+    });
+
+    document.getElementById("btnBulkReplaceStudents").addEventListener("click", () => {
+      if (!editingClassCode) return;
+      const cls = getClassObj(editingClassCode);
+      const raw = document.getElementById("bulkStudentsTextarea").value;
+      const newStudents = parseBulkExcelStudents(raw, 1);
+      if (!newStudents.length) {
+        showToast("Vui lòng dán danh sách học sinh vào ô trước!");
+        return;
+      }
+      if (!confirm(`Thay thế toàn bộ danh sách cũ của lớp ${cls.code} bằng ${newStudents.length} học sinh mới?`)) return;
+      cls.students = newStudents;
+      document.getElementById("bulkStudentsTextarea").value = "";
+      saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
+      renderClassMembersTable();
+      renderActiveWorkspace();
+      showToast(`Đã cập nhật mới ${newStudents.length} học sinh cho lớp ${cls.code}!`);
+    });
+
     function resetMemberForm() {
       document.getElementById("editingStudentIndex").value = "-1";
-      document.getElementById("memberFormHeading").textContent = "2. Thêm thành viên (học sinh) mới vào lớp";
+      document.getElementById("memberFormHeading").textContent = "3. Thêm / Sửa từng thành viên (học sinh)";
       document.getElementById("stuNameInput").value = "";
       document.getElementById("stuCodeInput").value = "";
       document.getElementById("stuDobInput").value = "";
@@ -3109,7 +3311,7 @@
         });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Chưa có thành viên nào khớp từ khóa. Hãy thêm học sinh ở khung phía trên.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Chưa có thành viên nào khớp từ khóa. Hãy dán từ Excel hoặc thêm từng học sinh ở trên.</td></tr>`;
         return;
       }
 
@@ -3123,8 +3325,8 @@
           <td>${escapeHtml(s.gioi_tinh || "")}</td>
           <td>${escapeHtml(s.dia_chi || "")}</td>
           <td style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-primary btn-sm" style="min-height:34px; padding:4px 10px;" onclick="startEditMember(${s.realIdx})">Sửa</button>
-            <button type="button" class="btn btn-danger btn-sm" style="min-height:34px; padding:4px 10px;" onclick="deleteMember(${s.realIdx})">Xóa</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="startEditMember(${s.realIdx})">Sửa</button>
+            <button type="button" class="btn btn-danger btn-xs" onclick="deleteMember(${s.realIdx})">Xóa</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -3150,6 +3352,7 @@
         acc.phone = phone;
       }
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderActiveWorkspace();
       showToast(`Đã cập nhật GVCN & thông tin quản lý lớp ${cls.code}!`);
     });
@@ -3184,6 +3387,7 @@
 
       resetMemberForm();
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderClassMembersTable();
       renderActiveWorkspace();
     });
@@ -3195,7 +3399,7 @@
       if (!s) return;
 
       document.getElementById("editingStudentIndex").value = String(idx);
-      document.getElementById("memberFormHeading").textContent = `2. Đang sửa thành viên STT #${s.stt}: ${s.ho_ten}`;
+      document.getElementById("memberFormHeading").textContent = `3. Đang sửa thành viên STT #${s.stt}: ${s.ho_ten}`;
       document.getElementById("stuNameInput").value = s.ho_ten || "";
       document.getElementById("stuCodeInput").value = s.ma_hs || "";
       document.getElementById("stuDobInput").value = s.ngay_sinh || "";
@@ -3216,6 +3420,7 @@
       cls.students.splice(idx, 1);
       resetMemberForm();
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderClassMembersTable();
       renderActiveWorkspace();
       showToast(`Đã xóa ${removed.ho_ten} khỏi lớp ${cls.code}`);
@@ -3234,6 +3439,7 @@
       if (acc) { acc.holderName = holder; acc.phone = phone; }
       if (cls) { cls.holderName = holder; cls.phone = phone; }
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       showToast(`Đã lưu thông tin tài khoản lớp ${username}`);
     };
 
@@ -3242,6 +3448,7 @@
       if (!acc) return;
       acc.password = APP_DATA.defaultClassPassword;
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderAdminSettingsView();
       showToast(`Đã reset mật khẩu lớp ${username} về ${APP_DATA.defaultClassPassword}`);
     };
@@ -3251,6 +3458,7 @@
         if (a.role === "user") a.password = APP_DATA.defaultClassPassword;
       });
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       renderAdminSettingsView();
       showToast(`Đã reset mật khẩu 23 tài khoản lớp về ${APP_DATA.defaultClassPassword}`);
     });
@@ -3270,6 +3478,7 @@
       document.getElementById("flagDutyDisplayUser").textContent = `Lịch cờ đỏ: ${state.flagDutyText || "...."} • ${weekTitle}`;
       document.getElementById("userTargetScorePill").textContent = `Điểm lớp ${targetClass.code}: ${tScore}đ`;
       document.getElementById("userTargetClassCode").textContent = targetClass.code;
+      document.getElementById("userNormalCheckClassLabel").textContent = targetClass.code;
 
       populateUserStudentSelect(targetClass);
 
@@ -3285,6 +3494,7 @@
         tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Chưa có lượt chấm nào cho lớp ${targetClass.code} trong ${weekTitle}.</td></tr>`;
       } else {
         myEntries.forEach(item => {
+          const pillCls = item.delta > 0 ? "pill-praise" : (item.delta < 0 ? "pill-danger" : "pill-ok");
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>
@@ -3292,13 +3502,26 @@
               <div style="font-size:11.5px; color:var(--muted);">${formatVNDate(item.dateKey)} ${item.timeStr || ""} ${item.note ? "• " + escapeHtml(item.note) : ""}</div>
             </td>
             <td>${escapeHtml(item.criteriaName)}</td>
-            <td><span class="pill ${item.delta >= 0 ? "pill-praise" : "pill-danger"}">${item.delta > 0 ? "+" + item.delta : item.delta}đ</span></td>
-            <td><button type="button" class="btn btn-outline btn-sm" onclick="openEditLog('${item.id}')">Sửa</button></td>
+            <td><span class="pill ${pillCls}">${item.delta > 0 ? "+" + item.delta : item.delta}đ</span></td>
+            <td>${item.criteriaId === "normal_ok" ? "<span style='font-size:12px; color:var(--muted);'>Xác nhận</span>" : `<button type="button" class="btn btn-outline btn-xs" onclick="openEditLog('${item.id}')">Sửa</button>`}</td>
           `;
           tbody.appendChild(tr);
         });
       }
     }
+
+    // Nút xác nhận lớp trực bình thường hôm nay (0 vi phạm)
+    document.getElementById("btnConfirmNormalDay").addEventListener("click", () => {
+      const myClass = getClassObj(currentUser.username.toUpperCase());
+      const targetClass = getClassObj(getAssignedTargetForClass(myClass.code));
+      recordScoreEntry({
+        scorerClass: myClass.code,
+        targetClass: targetClass.code,
+        studentName: "Tập thể lớp",
+        crit: { id: "normal_ok", name: "Xác nhận nề nếp bình thường (0 vi phạm)", type: "normal", points: 0 },
+        note: "Đã kiểm tra trực nhật & nề nếp đầy đủ"
+      });
+    });
 
     function populateUserStudentSelect(targetClass) {
       const kw = (document.getElementById("userStudentSearch").value || "").trim().toLowerCase();
@@ -3313,8 +3536,8 @@
 
       if (!list.length) {
         const opt = document.createElement("option");
-        opt.value = "Học sinh lớp " + targetClass.code;
-        opt.textContent = `Học sinh lớp ${targetClass.code} (nhập nhanh)`;
+        opt.value = "Tập thể lớp " + targetClass.code;
+        opt.textContent = `Tập thể lớp ${targetClass.code} (chưa nhập DS HS)`;
         sel.appendChild(opt);
       } else {
         list.forEach(s => {
@@ -3420,8 +3643,10 @@
       item.history = Array.isArray(item.history) ? item.history : [];
       item.history.push(`Cập nhật lúc ${nowTime} (${nextStudent}, ${nextDelta > 0 ? "+" + nextDelta : nextDelta}đ)`);
 
+      state.lastScoreChangedAt = Date.now();
       recalculateWeekScores(item.weekMonday);
       saveState();
+      pushCloudAction({ action: "EDIT_LOG", entry: item }, true);
       document.getElementById("editLogModal").classList.add("hidden");
       renderActiveWorkspace();
       showToast("Đã cập nhật bản ghi và ghi nhận lịch sử sửa!");
@@ -3450,9 +3675,13 @@
       const stored = getAccountObj(currentUser.username);
       if (stored) stored.password = newP;
       saveState();
+      pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       document.getElementById("passModal").classList.add("hidden");
       showToast("Đổi mật khẩu thành công!");
     });
+
+    // Khởi tạo nhận diện URL Cloud từ tham số ?api=... nếu có
+    getCloudApiUrl();
   </script>
 </body>
 </html>
