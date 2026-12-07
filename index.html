@@ -142,7 +142,7 @@
     .form-control:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
     .form-control:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
 
-    .app-wrap { display: none; flex: 1; flex-direction: column; }
+    .app-wrap { display: flex; flex: 1; flex-direction: column; }
 
     .main-header {
       background: linear-gradient(120deg, var(--navy-950) 0%, var(--navy-800) 60%, #1e40af 100%);
@@ -1550,7 +1550,7 @@
     let activeDate = getDateKey();
     let activeMonday = getMondayKey(activeDate);
     let selectedLeftClass = "10A1";
-    let selectedStatusLeft = "10A1";
+    let selectedUserCritId = state.criteria[0] ? state.criteria[0].id : null;
     let rankSortedFlag = true;
     let editingClassCode = null;
     let cloudPollTimer = null;
