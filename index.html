@@ -2866,6 +2866,42 @@
       showToast(`Đã phân công ngẫu nhiên cho ${getFullWeekTitle()} — Không trùng lần trước & Không chéo 2 chiều!`);
     });
 
+   function inspectAssignmentConflicts(weekMap, leftCode, nextTarget) {
+      const candidateMap = { ...weekMap, [leftCode]: nextTarget };
+      const warnings = [];
+
+      // 1. Kiểm tra chéo đối xứng 2 chiều (A -> B và B -> A)
+      if (candidateMap[nextTarget] === leftCode) {
+        warnings.push(`- Chéo 2 chiều: ${leftCode} -> ${nextTarget} đồng thời có ${nextTarget} -> ${leftCode}.`);
+      }
+
+      // 2. Kiểm tra nhiều lớp cùng chấm 1 lớp đích (X -> nextTarget và Y -> nextTarget)
+      const gradersOfTarget = DEFAULT_23_CLASSES.filter(c => candidateMap[c] === nextTarget);
+      if (gradersOfTarget.length > 1) {
+        warnings.push(`- Nhiều lớp cùng chấm ${nextTarget}: gồm ${gradersOfTarget.join(", ")} (${gradersOfTarget.length} lớp).`);
+      }
+
+      // 3. Kiểm tra lớp bị bỏ trống (không có ai chấm) hoặc bị dồn > 1 lớp chấm
+      const incomingCount = {};
+      DEFAULT_23_CLASSES.forEach(c => { incomingCount[c] = 0; });
+      DEFAULT_23_CLASSES.forEach(c => {
+        const t = candidateMap[c];
+        if (typeof incomingCount[t] === "number") incomingCount[t] += 1;
+      });
+
+      const ungradedClasses = DEFAULT_23_CLASSES.filter(c => incomingCount[c] === 0);
+      const multiGradedClasses = DEFAULT_23_CLASSES.filter(c => incomingCount[c] > 1);
+
+      if (ungradedClasses.length > 0) {
+        warnings.push(`- Lớp chưa có ai chấm: ${ungradedClasses.join(", ")}.`);
+      }
+      if (multiGradedClasses.length > 0 && gradersOfTarget.length <= 1) {
+        warnings.push(`- Lớp bị nhiều lớp chấm: ${multiGradedClasses.join(", ")}.`);
+      }
+
+      return warnings;
+    }
+
     document.getElementById("btnSaveAssign").addEventListener("click", () => {
       if (!assignUnlocked) {
         openUnlockModal("assign");
@@ -2874,6 +2910,23 @@
       const nextTarget = document.getElementById("adminAssignSelect").value;
       const leftObj = getClassObj(selectedLeftClass);
       const weekMap = getWeekAssignmentMap(activeMonday);
+
+      if (!nextTarget || nextTarget === leftObj.code) {
+        showToast("Không thể phân công một lớp tự chấm chính lớp mình!");
+        return;
+      }
+
+      const warnings = inspectAssignmentConflicts(weekMap, leftObj.code, nextTarget);
+      if (warnings.length > 0) {
+        const msg =
+          `Phát hiện cảnh báo phân công cho ${leftObj.code} -> ${nextTarget}:\n\n` +
+          warnings.join("\n") +
+          `\n\nBấm OK để vẫn lưu nguyên trạng, hoặc bấm Cancel để chọn lại.`;
+        if (!confirm(msg)) {
+          return;
+        }
+      }
+
       weekMap[leftObj.code] = nextTarget;
       leftObj.assignedTarget = nextTarget;
       saveState();
