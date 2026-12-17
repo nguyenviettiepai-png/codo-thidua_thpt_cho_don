@@ -892,6 +892,10 @@
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%;">Lưu khai báo tuần & cài đặt chung</button>
             </form>
+            <div style="border-top:1px solid #cbd5e1;margin-top:20px;padding-top:16px;">
+              <button type="button" id="btnResetSchoolYear" class="btn btn-danger">↻ Reset năm học mới</button>
+              <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px;">Xóa điểm và nhật ký thi đua; giữ nguyên danh sách, tiêu chí và tài khoản. Hãy chủ động sao lưu JSON trước khi reset.</p>
+            </div>
           </div>
         </div>
 
@@ -1161,6 +1165,26 @@
         <span>Bản quyền: Nguyễn Viết Tiệp</span>
       </div>
     </footer>
+  </div>
+
+  <div id="resetYearModal" class="modal-backdrop hidden">
+    <div class="panel-card" style="width:100%;max-width:440px;margin:0;">
+      <div class="panel-title"><span>Reset năm học mới</span></div>
+      <p style="color:#b91c1c;font-size:14px;line-height:1.6;margin-bottom:14px;">
+        Toàn bộ lượt chấm, điểm xếp hạng và lịch sử tuần trên Cloud sẽ được xóa. Tuần hiện tại trở thành Tuần 1. Hãy bảo đảm các lớp đã đồng bộ và anh đã tự sao lưu JSON.
+      </p>
+      <form id="resetYearForm">
+        <div class="form-group">
+          <label for="resetYearPassword">Nhập lại mật khẩu Admin để xác nhận</label>
+          <input id="resetYearPassword" type="password" class="form-control" autocomplete="current-password" required placeholder="Mật khẩu Admin">
+        </div>
+        <p id="resetYearError" role="status" style="color:#b91c1c;font-size:13px;margin-bottom:10px;"></p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" id="btnCancelResetYear" class="btn btn-outline">Hủy</button>
+          <button type="submit" id="btnConfirmResetYear" class="btn btn-danger">Xác nhận reset</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODAL: NHẬP MẬT KHẨU MỞ KHÓA CÀI ĐẶT TUẦN -->
@@ -1582,6 +1606,69 @@
     let blocked = false;
     let cloudBlockedReason = "";
     let lastPulledWeek = "";
+    let resetYearContext=null;
+    const resetEl=id=>document.getElementById(id);
+    function resetYearAvailable(){
+      if(currentUser?.role!=="admin"||!sessionToken||!cloudBaseline)return false;
+      if(writing||pulling||cloudQueue.length||blocked||mergingFiles){
+        showToast("Hãy đồng bộ hết dữ liệu đang chờ trước khi reset.");return false;
+      }
+      return true;
+    }
+    function closeResetYearModal(){
+      resetEl("resetYearPassword").value="";
+      resetEl("resetYearError").textContent="";
+      resetEl("resetYearModal").classList.add("hidden");
+      resetYearContext=null;
+    }
+    resetEl("btnResetSchoolYear").addEventListener("click",()=>{
+      if(!resetYearAvailable())return;
+      resetYearContext={operationId:operationId(),expectedRevision:Number(cloudBaseline._cloudRevision)||0,yearEpoch:cloudBaseline.yearEpoch||""};
+      resetEl("resetYearPassword").value="";
+      resetEl("resetYearError").textContent="";
+      resetEl("resetYearModal").classList.remove("hidden");
+      setTimeout(()=>resetEl("resetYearPassword").focus(),60);
+    });
+    resetEl("btnCancelResetYear").addEventListener("click",()=>{
+      if(!writing)closeResetYearModal();
+    });
+    resetEl("resetYearForm").addEventListener("submit",async e=>{
+      e.preventDefault();
+      if(!resetYearContext||!resetYearAvailable())return;
+      const password=resetEl("resetYearPassword").value;
+      if(!password)return;
+      resetEl("resetYearPassword").value="";
+      writing=true;
+      resetEl("appWrap").inert=true;
+      resetEl("btnConfirmResetYear").disabled=true;
+      resetEl("btnCancelResetYear").disabled=true;
+      resetEl("resetYearError").textContent="Đang xử lý trên Cloud...";
+      let refresh=false;
+      try{
+        const r=await apiRequest({action:"RESET_SCHOOL_YEAR",...resetYearContext,password});
+        applyCloudState(r.state,true);
+        activeDate=getDateKey();
+        renderActiveWorkspace();
+        closeResetYearModal();
+        updateCloudBadgeUI("● Đã đồng bộ Cloud",true);
+        showToast(r.alreadyReset?"Năm học đã được reset trước đó.":"Đã reset năm học mới trên Cloud.");
+      }catch(err){
+        if(err.code==="CONFLICT"){
+          closeResetYearModal();refresh=true;
+          showToast(err.message);
+        }else{
+          resetEl("resetYearError").textContent=err.message||"Chưa nhận được xác nhận. Hãy kiểm tra Cloud hoặc thử lại.";
+        }
+      }finally{
+        writing=false;
+        resetEl("appWrap").inert=false;
+        resetEl("btnConfirmResetYear").disabled=false;
+        resetEl("btnCancelResetYear").disabled=false;
+        if(refresh)await pullFromCloud(false);
+        else if(cloudQueue.length)flushCloudQueue();
+      }
+    });
+    let mergingFiles=false;
     const PATCH_FIELDS = ["baseScore","warnThreshold","praiseThreshold","violatorWarnCount","flagDutyText","weekMeta","weeklyAssignments","laborConfig","classes","accounts","criteria","dayResetMarks","prevAssignments","lastLaborAppliedAt"];
     const clone = o => JSON.parse(JSON.stringify(o));
     const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -1622,7 +1709,13 @@
     function applyCloudState(data, forceRender = false) {
       if (!data || !Array.isArray(data.classes) || data.classes.length !== 23 || !Array.isArray(data.logs)) throw new Error("Dữ liệu Cloud không đúng cấu trúc.");
       const changed = !cloudBaseline || state._cloudRevision !== data._cloudRevision || activeMonday !== lastPulledWeek || forceRender;
+      const oldEpoch=state.yearEpoch||"";
       state = data;
+      if((state.yearEpoch||"")!==oldEpoch&&state.schoolYearStart){
+        activeDate=state.schoolYearStart>getDateKey()?state.schoolYearStart:getDateKey();
+        activeMonday=getMondayKey(activeDate);
+        assignUnlocked=false;criteriaUnlocked=false;
+      }
       if (!state.prevAssignments) state.prevAssignments = {};
       if (!state.weekMeta) state.weekMeta = {};
       if (!state.weeklyAssignments) state.weeklyAssignments = {};
@@ -1689,6 +1782,7 @@
         }
       } else {showToast("Thao tác đồng bộ không hợp lệ.");return false;}
       item.operationId=operationId();
+      item.yearEpoch=state.yearEpoch||"";
       cloudQueue.push(item);
       cloudBaseline=clone(state);
       updateQueueBadge();
@@ -1697,14 +1791,14 @@
       return !cloudQueue.length;
     }
     async function pullFromCloud(silent = false) {
-      if (!sessionToken || !currentUser) return false;
+      if (!sessionToken || !currentUser || mergingFiles) return false;
       if (blocked) {
         updateQueueBadge();
         if (!silent) {
           showToast(cloudBlockedReason||"Có thay đổi chưa gửi. Hãy xuất bản sao lưu.");
           if (confirm("Có thay đổi bị từ chối. Hãy lưu bản sao dữ liệu trước. Anh có muốn tải lại bản Cloud và bỏ những thay đổi đang chờ trên máy này không?")) {
             if(currentUser.role==="admin")downloadJsonObject(state,"SaoLuu_ChuaDongBo_"+Date.now()+".json");
-            else downloadJsonObject({type:"CLASS_LOGS_EXPORT",scorerClass:currentUser.username,logs:state.logs},"ChamDiem_ChuaDongBo_"+Date.now()+".json");
+            else downloadJsonObject({type:"CLASS_LOGS_EXPORT",yearEpoch:state.yearEpoch||"",scorerClass:currentUser.username,logs:state.logs},"ChamDiem_ChuaDongBo_"+Date.now()+".json");
             if (confirm("Chỉ tiếp tục nếu tệp sao lưu đã được tải về thành công. Bỏ hàng đợi trên máy này và tải lại Cloud?")) {
               cloudQueue=[];blocked=false;cloudBlockedReason="";
             } else return false;
@@ -1762,7 +1856,7 @@
       const meta = getWeekMeta(mondayKey);
       const lbl = (meta.label || "").trim() || "Tuần học";
       const startStr = formatVNDate(meta.startDate || mondayKey);
-      return `${lbl} (Từ ngày ${startStr})`;
+      return `${state.schoolYear ? "NH "+state.schoolYear+" • " : ""}${lbl} (Từ ngày ${startStr})`;
     }
 
     function getWeekAssignmentMap(mondayKey = activeMonday) {
@@ -1784,6 +1878,9 @@
     function syncTimeAndMidnightReset() {
       const realToday = getDateKey();
       if (activeDate > realToday) activeDate = realToday;
+      if (state.schoolYearStart && activeDate < state.schoolYearStart) activeDate=state.schoolYearStart;
+      document.getElementById("activeDateInput").min=state.schoolYearStart||"";
+      document.getElementById("activeDateInput").max=state.schoolYearStart>realToday?state.schoolYearStart:realToday;
       document.getElementById("activeDateInput").value = activeDate;
       activeMonday = getMondayKey(activeDate);
 
@@ -1951,6 +2048,7 @@
       if(writing||pulling){showToast("Đang đồng bộ, vui lòng đợi.");return;}
       if(cloudQueue.length){showToast("Còn dữ liệu chưa đồng bộ. Hãy xuất sao lưu và xử lý ở nút Đồng bộ.");return;}
       apiRequest({action:"LOGOUT"}).catch(()=>{});
+      closeResetYearModal();
       currentUser=null;sessionToken="";cloudBaseline=null;state=createDefaultState();
       assignUnlocked=false;criteriaUnlocked=false;
       if(cloudPollTimer)clearInterval(cloudPollTimer);
@@ -2218,6 +2316,7 @@
     });
 
     document.getElementById("btnResetDayNow").addEventListener("click", () => {
+      if(state.schoolYearStart&&getDateKey()<state.schoolYearStart){showToast("Chưa đến ngày bắt đầu năm học mới.");return;}
       state.dayResetMarks[activeDate] = Date.now();
       saveState();
       pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
@@ -3046,6 +3145,7 @@
       e.preventDefault();
       const weekLabel = document.getElementById("setWeekLabel").value.trim() || APP_DATA.defaults.weekLabel;
       const rawStart = document.getElementById("setWeekStartDate").value || activeMonday;
+      if(state.schoolYearStart&&rawStart<state.schoolYearStart){showToast("Ngày bắt đầu tuần không được trước năm học mới.");return;}
       const nextMonday = getMondayKey(rawStart);
 
       activeDate = rawStart;
@@ -3127,6 +3227,7 @@
     }
 
     function recordScoreEntry({ scorerClass, targetClass, studentName, crit, note }) {
+      if(state.schoolYearStart&&getDateKey()<state.schoolYearStart){showToast("Chưa đến ngày bắt đầu năm học mới.");return;}
       syncTimeAndMidnightReset();
       if(currentUser?.role==="user" && lastPulledWeek!==activeMonday){showToast("Đang tải danh sách lớp của tuần này. Hãy bấm Đồng bộ trước khi chấm.");return;}
       const delta = crit.type === "minus" ? -Math.abs(crit.points) : (crit.type === "plus" ? Math.abs(crit.points) : 0);
@@ -3202,6 +3303,7 @@
       const myLogs = state.logs.filter(l => l.scorerClass === myClass.code && l.weekMonday === activeMonday);
       downloadJsonObject({
         type: "CLASS_LOGS_EXPORT",
+        yearEpoch: state.yearEpoch||"",
         scorerClass: myClass.code,
         weekMonday: activeMonday,
         logs: myLogs
@@ -3220,7 +3322,11 @@
     document.getElementById("mergeJsonFileInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      let addedCount = 0;
+      if(mergingFiles||writing||pulling){showToast("Đang đồng bộ, vui lòng thử lại.");e.target.value="";return;}
+      mergingFiles=true;
+      try{
+      let addedCount = 0, skippedOld=0;
+      const mergeEpoch=state.yearEpoch||"";
       const existingIds = new Set(state.logs.map(l => l.id));
 
       for (const f of files) {
@@ -3228,7 +3334,11 @@
           const text = await f.text();
           const parsed = JSON.parse(text);
           const incomingLogs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          if((state.yearEpoch||"")!==mergeEpoch){showToast("Năm học đã thay đổi. Không gộp dữ liệu cũ.");e.target.value="";return;}
+          if(state.yearEpoch&&parsed.yearEpoch&&parsed.yearEpoch!==state.yearEpoch){skippedOld+=incomingLogs.length;continue;}
           incomingLogs.forEach(item => {
+            if ((state.schoolYearStart&&(!item?.dateKey||item.dateKey<state.schoolYearStart))||
+                (state.yearResetAt&&(!Number.isFinite(Number(item?.timestamp))||Number(item.timestamp)<state.yearResetAt))){skippedOld++;return;}
             if (item && item.id && !existingIds.has(item.id)) {
               existingIds.add(item.id);
               state.logs.push(item);
@@ -3238,6 +3348,7 @@
         } catch (err) {}
       }
 
+      if((state.yearEpoch||"")!==mergeEpoch){showToast("Năm học đã thay đổi. Không gộp dữ liệu cũ.");e.target.value="";return;}
       state.logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
       if (addedCount > 0) state.lastScoreChangedAt = Date.now();
       recalculateWeekScores(activeMonday);
@@ -3245,7 +3356,8 @@
       pushCloudAction({ action: "PUSH_FULL_STATE", state }, true);
       e.target.value = "";
       renderActiveWorkspace();
-      showToast(`Đã gộp thành công ${addedCount} lượt chấm mới từ ${files.length} file JSON!`);
+      showToast(`Đã gộp ${addedCount} lượt chấm mới từ ${files.length} file JSON.${skippedOld?" Bỏ qua "+skippedOld+" lượt thuộc năm cũ.":""}`);
+      }finally{mergingFiles=false;}
     });
 
     // ==================== MODAL QUẢN LÝ THÀNH VIÊN LỚP, GVCN & DÁN TỪ EXCEL ====================
